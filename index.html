@@ -63,6 +63,13 @@
     border-bottom: 1px solid var(--line);
   }
   .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .85rem; }
+  .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; font-family: var(--font-mono); font-size: .75rem; }
+  .lang a { padding: .2rem .6rem; color: var(--muted); }
+  .lang a[aria-current="page"] { background: var(--accent); color: #0e1220; font-weight: 700; }
+  .lang a:hover { text-decoration: none; color: var(--text); }
+  .lang a[aria-current="page"]:hover { color: #0e1220; }
+  .lang a::after { display: none; }
+  .nav-right { display: flex; align-items: center; gap: 1.25rem; }
   .brand { font-family: var(--font-mono); font-weight: 700; color: var(--text); font-size: .95rem; }
   .brand span { color: var(--accent); }
   .nav ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
@@ -271,6 +278,8 @@
 <meta property="og:url" content="https://forcetranquille.github.io/">
 <meta property="og:image" content="https://forcetranquille.github.io/hotelsolution.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1220'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' fill='%238b93ff'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="alternate" hreflang="fr" href="https://forcetranquille.github.io/">
+<link rel="alternate" hreflang="en" href="https://forcetranquille.github.io/en/">
 </head>
 <body>
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -290,12 +299,15 @@
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top">rabi<span>@</span>forcetranquille</a>
-    <ul>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#projets">Projets</a></li>
-      <li><a href="#parcours">Parcours</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+    <div class="nav-right">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#parcours">Parcours</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <nav class="lang" aria-label="Langue / Language"><a href="./" hreflang="fr" aria-current="page">FR</a><a href="en/" hreflang="en">EN</a></nav>
+    </div>
   </div>
 </header>
 
