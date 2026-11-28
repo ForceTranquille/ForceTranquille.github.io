@@ -246,6 +246,46 @@
   .techs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; perspective: 900px; }
   .tech-card { grid-column: span 2; }
   .tech-card:nth-child(4), .tech-card:nth-child(5) { grid-column: span 3; }
+
+  /* Sol : la goutte s'écrase en bas de la frise et laisse une flaque */
+  .tl { padding-bottom: 3.5rem; }
+  .tl-ground { position: absolute; left: 50%; bottom: 0; width: 0; height: 0; pointer-events: none; }
+  .tl-puddle {
+    position: absolute; left: 0; top: -4px; width: 140px; height: 16px; margin-left: -70px; border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 45%, rgba(201,204,255,.85), rgba(139,147,255,.55) 45%, rgba(106,114,240,.15) 75%, transparent 76%);
+    box-shadow: 0 0 22px rgba(139,147,255,.35);
+    transform: scaleX(0); opacity: 0; transition: transform .7s cubic-bezier(.2,.9,.3,1.2) .05s, opacity .3s;
+  }
+  .tl-puddle::after { /* reflet sur l'eau */
+    content: ""; position: absolute; left: 30%; top: 25%; width: 28%; height: 22%; border-radius: 50%; background: rgba(255,255,255,.35);
+  }
+  .tl.splashed .tl-puddle { transform: scaleX(1); opacity: 1; }
+  .tl-ring {
+    position: absolute; left: 0; top: 0; width: 60px; height: 10px; margin: -5px 0 0 -30px; border-radius: 50%;
+    border: 1.5px solid rgba(185,190,255,.8); opacity: 0;
+  }
+  .tl.splashed .tl-ring { animation: tl-ring 1.6s ease-out forwards; }
+  .tl.splashed .tl-ring:nth-of-type(2) { animation-delay: .25s; }
+  .tl.splashed .tl-ring:nth-of-type(3) { animation-delay: .5s; }
+  @keyframes tl-ring { 0% { transform: scale(.3); opacity: .9; } 100% { transform: scale(3.6); opacity: 0; } }
+  .tl-splash { position: absolute; left: 0; top: 0; }
+  .tl-splash i {
+    position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff, #8b93ff 60%); opacity: 0;
+  }
+  .tl.splashed .tl-splash i { animation: tl-drop-out .75s cubic-bezier(.2,.6,.4,1) forwards; animation-delay: var(--d, 0s); }
+  @keyframes tl-drop-out {
+    0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+    55%  { transform: translate(calc(var(--x) * .75), var(--y)) scale(1); opacity: 1; }
+    100% { transform: translate(var(--x), 2px) scale(.4); opacity: 0; }
+  }
+  .tl-drop { transition: opacity .12s; }
+  .tl.splashed .tl-drop { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .tl-puddle { transform: scaleX(1); opacity: 1; transition: none; }
+    .tl.splashed .tl-ring, .tl.splashed .tl-splash i { animation: none; }
+  }
+
   @media (max-width: 860px) {
     .techs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .tech-card, .tech-card:nth-child(4) { grid-column: span 1; }
@@ -607,7 +647,7 @@ Développeur Full Stack · .NET / Angular · Données &amp; IA
       <p class="cmd"><b>$</b> cat parcours.log</p>
       <h2>Parcours</h2>
       <div class="tl" id="tl">
-        <div class="tl-line" aria-hidden="true"><div class="tl-fill"></div><div class="tl-drop"><svg viewBox="0 0 30 44" aria-hidden="true"><defs><linearGradient id="tlDrop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9ccff"/><stop offset="1" stop-color="#6a72f0"/></linearGradient></defs><path d="M15 1 C15 1 2 18 2 29 a13 13 0 0 0 26 0 C28 18 15 1 15 1 Z" fill="url(#tlDrop)"/><ellipse cx="10" cy="29" rx="3" ry="5" fill="#fff" opacity=".45"/></svg></div></div>
+        <div class="tl-line" aria-hidden="true"><div class="tl-fill"></div><div class="tl-drop"><svg viewBox="0 0 30 44" aria-hidden="true"><defs><linearGradient id="tlDrop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9ccff"/><stop offset="1" stop-color="#6a72f0"/></linearGradient></defs><path d="M15 1 C15 1 2 18 2 29 a13 13 0 0 0 26 0 C28 18 15 1 15 1 Z" fill="url(#tlDrop)"/><ellipse cx="10" cy="29" rx="3" ry="5" fill="#fff" opacity=".45"/></svg></div><div class="tl-ground" aria-hidden="true"><span class="tl-puddle"></span><span class="tl-ring"></span><span class="tl-ring"></span><span class="tl-ring"></span><span class="tl-splash"><i style="--x:-46px;--y:-38px;--d:0s"></i><i style="--x:-30px;--y:-56px;--d:0.02s"></i><i style="--x:-14px;--y:-66px;--d:0.04s"></i><i style="--x:4px;--y:-70px;--d:0s"></i><i style="--x:20px;--y:-60px;--d:0.03s"></i><i style="--x:36px;--y:-46px;--d:0.01s"></i><i style="--x:52px;--y:-30px;--d:0.05s"></i><i style="--x:-58px;--y:-22px;--d:0.06s"></i><i style="--x:62px;--y:-16px;--d:0.04s"></i><i style="--x:-6px;--y:-44px;--d:0.08s"></i></span></div></div>
         <ol class="tl-list" reversed>
           <li class="tl-item">
             <span class="tl-node" aria-hidden="true">&gt;_</span>
@@ -818,11 +858,12 @@ Développeur Full Stack · .NET / Angular · Données &amp; IA
     var items = Array.prototype.slice.call(tl.querySelectorAll('.tl-item'));
     var line = tl.querySelector('.tl-line'), fill = tl.querySelector('.tl-fill'), drop = tl.querySelector('.tl-drop');
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || !drop) { items.forEach(function (i) { i.classList.add('on'); }); return; }
-    var svg = drop.querySelector('svg'), y = 0, target = 0;
+    if (reduce || !drop) { items.forEach(function (i) { i.classList.add('on'); }); tl.classList.add('splashed'); return; }
+    var svg = drop.querySelector('svg'), y = 0, target = 0, splashed = false;
     function measure() {
       var r = line.getBoundingClientRect(), h = line.offsetHeight;
-      var p = (window.innerHeight * 0.62 - r.top) / h;          // la goutte suit le milieu bas de l'écran
+      var p = (window.innerHeight * 0.62 - r.top) / h;
+      if (r.bottom < window.innerHeight * 0.9) p = 1;            // bas de la frise visible : la goutte tombe jusqu'au sol          // la goutte suit le milieu bas de l'écran
       target = Math.max(0, Math.min(1, p)) * h;
     }
     function frame() {
@@ -831,6 +872,9 @@ Développeur Full Stack · .NET / Angular · Données &amp; IA
       drop.style.transform = 'translateY(' + y.toFixed(1) + 'px)';
       svg.style.transform = 'scale(' + (1 - sp / 70).toFixed(3) + ',' + (v >= 0 ? 1 + sp / 22 : 1 / (1 + sp / 22)).toFixed(3) + ')';
       fill.style.height = y.toFixed(1) + 'px';
+      var h = line.offsetHeight;
+      if (!splashed && target >= h - 1 && y >= h - 3) { splashed = true; tl.classList.add('splashed'); }
+      else if (splashed && target < h - 24) { splashed = false; tl.classList.remove('splashed'); }
       var lineTop = line.getBoundingClientRect().top;
       items.forEach(function (it) {
         var n = it.querySelector('.tl-node').getBoundingClientRect();
