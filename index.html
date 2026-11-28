@@ -194,6 +194,53 @@
   #matrix { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .5;
     -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.12) 0%, rgba(0,0,0,.2) 45%, #000 62%, #000 100%);
     mask-image: linear-gradient(90deg, rgba(0,0,0,.12) 0%, rgba(0,0,0,.2) 45%, #000 62%, #000 100%); }
+
+  /* ---------- Frise chronologique animée (Parcours) ---------- */
+  .tl { position: relative; --tl-x: 22px; }
+  .tl-line { position: absolute; left: var(--tl-x); top: 6px; bottom: 6px; width: 2px; margin-left: -1px; background: var(--line); border-radius: 2px; z-index: 1; pointer-events: none; }
+  .tl-fill { position: absolute; left: 0; top: 0; width: 100%; height: 0; border-radius: 2px;
+    background: linear-gradient(180deg, rgba(139,147,255,.2), var(--accent) 70%, #b9beff); box-shadow: 0 0 12px rgba(139,147,255,.55); }
+  .tl-drop { position: absolute; left: 50%; top: 0; width: 22px; height: 32px; margin-left: -11px; margin-top: -26px; will-change: transform;
+    filter: drop-shadow(0 4px 12px rgba(139,147,255,.6)); z-index: 2; }
+  .tl-drop svg { display: block; width: 100%; height: 100%; transform-origin: 50% 85%; }
+  .tl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6rem; }
+  .tl-item { position: relative; padding-left: calc(var(--tl-x) + 2.2rem); }
+  .tl-node { position: absolute; left: var(--tl-x); top: 1.1rem; width: 34px; height: 34px; margin: -17px 0 0 -17px;
+    display: grid; place-items: center; border-radius: 10px; background: var(--ink-2); border: 1px solid var(--line);
+    font-family: var(--font-mono); font-size: .72rem; font-weight: 700; color: var(--muted); z-index: 2;
+    transition: background .4s, border-color .4s, color .4s, box-shadow .4s, transform .4s; }
+  .tl-node::after { content: ""; position: absolute; inset: -1px; border-radius: 10px; border: 2px solid var(--accent); opacity: 0; }
+  .tl-item.on .tl-node { background: var(--accent); border-color: var(--accent); color: #0e1220; transform: scale(1.06);
+    box-shadow: 0 0 0 5px var(--accent-soft), 0 0 22px rgba(139,147,255,.45); }
+  .tl-item.on .tl-node::after { animation: tl-ripple .9s ease-out; }
+  @keyframes tl-ripple { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(2.1); } }
+  .tl-card { padding: 1.05rem 1.2rem; border: 1px solid var(--line); border-radius: 10px; background: var(--ink-2);
+    opacity: .45; transform: translateX(14px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1), border-color .4s; }
+  .tl-item.on .tl-card { opacity: 1; transform: none; border-color: rgba(139,147,255,.35); }
+  .tl-card time { display: inline-block; font-family: var(--font-mono); font-size: .78rem; color: var(--amber);
+    font-variant-numeric: tabular-nums; margin-bottom: .35rem; letter-spacing: .02em; }
+  .tl-card strong { display: block; font-weight: 600; margin-bottom: .2rem; }
+  .tl-card span { color: var(--muted); font-size: .93rem; }
+
+  /* Bureau : frise centrale, cartes en alternance gauche / droite */
+  @media (min-width: 861px) {
+    .tl { --tl-x: 50%; }
+    .tl-item { padding-left: 0; width: calc(50% - 2.6rem); }
+    .tl-item:nth-child(odd)  { margin-right: auto; text-align: right; }
+    .tl-item:nth-child(even) { margin-left: auto; }
+    .tl-item:nth-child(odd)  .tl-node { left: auto; right: -2.6rem; margin: -17px -17px 0 0; }
+    .tl-item:nth-child(even) .tl-node { left: -2.6rem; }
+    .tl-item:nth-child(odd)  .tl-card { transform: translateX(-14px); }
+    .tl-item.on .tl-card { transform: none; }
+    .tl-item + .tl-item { margin-top: -3.2rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tl-drop { display: none; }
+    .tl-fill { height: 100% !important; }
+    .tl-card, .tl-node { transition: none; opacity: 1; transform: none; }
+    .tl-item.on .tl-node::after { animation: none; }
+  }
+
   @media (max-width: 860px) { #matrix { opacity: .3; -webkit-mask-image: none; mask-image: none; } }
   .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 120px; background: linear-gradient(180deg, transparent, var(--ink)); pointer-events: none; }
 
@@ -478,13 +525,31 @@ Développeur Full Stack · .NET / Angular · Données &amp; IA
     <div class="wrap">
       <p class="cmd"><b>$</b> cat parcours.log</p>
       <h2>Parcours</h2>
-      <ol class="log" reversed>
-        <li><time>2026</time><div><strong>AEC Solutions d'intelligence artificielle</strong><span>Collège de Bois-de-Boulogne, en cours</span></div></li>
-        <li><time>2021 – 2024</time><div><strong>Développeur, Morneau Shepell puis TELUS Santé</strong><span>ASP.NET, C#, API, XML, SQL, Kafka, Octopus Deploy</span></div></li>
-        <li><time>2020</time><div><strong>Technicien informatique</strong><span>Novitek International, Bureautech Laurentides</span></div></li>
-        <li><time>2020</time><div><strong>AEC Analyste-programmeur</strong><span>Collège de Bois-de-Boulogne : Java, Java EE, Swing, Hibernate, C#, ASP.NET, API REST, SOAP et WCF, stack MEAN avec Angular, Oracle, MySQL, SQL Server, MongoDB, conception UML avec IBM Rational, travail en Scrum</span></div></li>
-        <li><time>2007 – 2018</time><div><strong>Systèmes d'information et d'identité biométrique</strong><span>Secteur public (Maroc) : identification, systèmes d'information et télécommunications</span></div></li>
-      </ol>
+      <div class="tl" id="tl">
+        <div class="tl-line" aria-hidden="true"><div class="tl-fill"></div><div class="tl-drop"><svg viewBox="0 0 30 44" aria-hidden="true"><defs><linearGradient id="tlDrop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9ccff"/><stop offset="1" stop-color="#6a72f0"/></linearGradient></defs><path d="M15 1 C15 1 2 18 2 29 a13 13 0 0 0 26 0 C28 18 15 1 15 1 Z" fill="url(#tlDrop)"/><ellipse cx="10" cy="29" rx="3" ry="5" fill="#fff" opacity=".45"/></svg></div></div>
+        <ol class="tl-list" reversed>
+          <li class="tl-item">
+            <span class="tl-node" aria-hidden="true">&gt;_</span>
+            <div class="tl-card"><time>2026</time><strong>AEC Solutions d'intelligence artificielle</strong><span>Collège de Bois-de-Boulogne, en cours</span></div>
+          </li>
+          <li class="tl-item">
+            <span class="tl-node" aria-hidden="true">&gt;_</span>
+            <div class="tl-card"><time>2021 – 2024</time><strong>Développeur, Morneau Shepell puis TELUS Santé</strong><span>ASP.NET, C#, API, XML, SQL, Kafka, Octopus Deploy</span></div>
+          </li>
+          <li class="tl-item">
+            <span class="tl-node" aria-hidden="true">&gt;_</span>
+            <div class="tl-card"><time>2020</time><strong>Technicien informatique</strong><span>Novitek International, Bureautech Laurentides</span></div>
+          </li>
+          <li class="tl-item">
+            <span class="tl-node" aria-hidden="true">&gt;_</span>
+            <div class="tl-card"><time>2020</time><strong>AEC Analyste-programmeur</strong><span>Collège de Bois-de-Boulogne : Java, Java EE, Swing, Hibernate, C#, ASP.NET, API REST, SOAP et WCF, stack MEAN avec Angular, Oracle, MySQL, SQL Server, MongoDB, conception UML avec IBM Rational, travail en Scrum</span></div>
+          </li>
+          <li class="tl-item">
+            <span class="tl-node" aria-hidden="true">&gt;_</span>
+            <div class="tl-card"><time>2007 – 2018</time><strong>Systèmes d'information et d'identité biométrique</strong><span>Secteur public (Maroc) : identification, systèmes d'information et télécommunications</span></div>
+          </li>
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -547,7 +612,7 @@ Développeur Full Stack · .NET / Angular · Données &amp; IA
     }
 
     // 2. Les blocs glissent légèrement en place quand ils arrivent à l'écran
-    var blocks = document.querySelectorAll('.service, .feature, .project, .stack div, .log li, .contact');
+    var blocks = document.querySelectorAll('.service, .feature, .project, .stack div, .contact');
     if ('IntersectionObserver' in window && !reduce) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
@@ -662,6 +727,46 @@ Développeur Full Stack · .NET / Angular · Données &amp; IA
       new IntersectionObserver(function (e) { e[0].isIntersecting ? start() : stop(); }).observe(cv);
     } else { start(); }
     document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+  })();
+
+  // Frise du parcours : la goutte descend la ligne au rythme du défilement,
+  // remplit la ligne derrière elle et allume chaque étape qu'elle atteint.
+  (function () {
+    var tl = document.getElementById('tl');
+    if (!tl) return;
+    var items = Array.prototype.slice.call(tl.querySelectorAll('.tl-item'));
+    var line = tl.querySelector('.tl-line'), fill = tl.querySelector('.tl-fill'), drop = tl.querySelector('.tl-drop');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !drop) { items.forEach(function (i) { i.classList.add('on'); }); return; }
+    var svg = drop.querySelector('svg'), y = 0, target = 0;
+    function measure() {
+      var r = line.getBoundingClientRect(), h = line.offsetHeight;
+      var p = (window.innerHeight * 0.62 - r.top) / h;          // la goutte suit le milieu bas de l'écran
+      target = Math.max(0, Math.min(1, p)) * h;
+    }
+    function frame() {
+      var prev = y; y += (target - y) * 0.14;
+      var v = y - prev, sp = Math.min(Math.abs(v), 24);
+      drop.style.transform = 'translateY(' + y.toFixed(1) + 'px)';
+      svg.style.transform = 'scale(' + (1 - sp / 70).toFixed(3) + ',' + (v >= 0 ? 1 + sp / 22 : 1 / (1 + sp / 22)).toFixed(3) + ')';
+      fill.style.height = y.toFixed(1) + 'px';
+      var lineTop = line.getBoundingClientRect().top;
+      items.forEach(function (it) {
+        var n = it.querySelector('.tl-node').getBoundingClientRect();
+        var nodeY = n.top + n.height / 2 - lineTop;
+        it.classList.toggle('on', y >= nodeY - 4);
+      });
+      requestAnimationFrame(frame);
+    }
+    // la goutte du bord droit s'efface pendant que celle de la frise travaille
+    var edge = document.getElementById('drip');
+    if (edge && 'IntersectionObserver' in window) {
+      edge.style.transition = 'opacity .4s';
+      new IntersectionObserver(function (e) { edge.style.opacity = e[0].isIntersecting ? '0' : ''; }, { threshold: 0.25 }).observe(tl);
+    }
+    window.addEventListener('scroll', measure, { passive: true });
+    window.addEventListener('resize', measure);
+    measure(); y = 0; requestAnimationFrame(frame);
   })();
 </script>
 </body>
