@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rabi Marhoum</title>
+<meta name="description" content="Rabi Marhoum, développeur Full Stack .NET / Angular, données et IA. Freelance à Sainte-Julienne, Lanaudière (Québec).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+  /* Concept : une page de développeur pensée comme une session de terminal.
+     Chaque section s'ouvre sur sa commande ; fond encre, accent indigo, une touche ambre pour l'état. */
+  :root {
+    --ink: #0e1220;          /* fond */
+    --ink-2: #151a2c;        /* surfaces */
+    --line: #262d45;         /* bordures */
+    --text: #e6e8f2;         /* texte principal */
+    --muted: #9aa1bd;        /* texte secondaire */
+    --accent: #8b93ff;       /* indigo : liens, invite de commande */
+    --accent-soft: rgba(139, 147, 255, .12);
+    --amber: #f2b45a;        /* état, chiffres */
+    --ok: #5fd3a2;           /* succès dans le terminal */
+    --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+    --wrap: 1080px;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--ink);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ink);
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap {
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  /* Barre de navigation */
+  .nav {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+    background: rgba(14, 18, 32, .88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .85rem; }
+  .brand { font-family: var(--font-mono); font-weight: 700; color: var(--text); font-size: .95rem; }
+  .brand span { color: var(--accent); }
+  .nav ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+  .nav a { color: var(--muted); font-size: .9rem; font-weight: 500; }
+  .nav a:hover { color: var(--text); text-decoration: none; }
+
+  /* Hero */
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 3rem; align-items: center; padding-block: 4.5rem 2.5rem; }
+  .identity { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+  .identity .eyebrow { margin: 0; }
+  .avatar { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--line); box-shadow: 0 0 0 4px var(--accent-soft); flex-shrink: 0; }
+  .eyebrow { font-family: var(--font-mono); font-size: .8rem; color: var(--amber); letter-spacing: .04em; margin: 0 0 1rem; }
+  .eyebrow .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-right: .5rem; vertical-align: middle; box-shadow: 0 0 0 4px rgba(95, 211, 162, .15); }
+  h1 { font-size: clamp(2.3rem, 5vw, 3.4rem); line-height: 1.08; font-weight: 700; letter-spacing: -.02em; margin: 0 0 1rem; text-wrap: balance; }
+  .lead { color: var(--muted); font-size: 1.1rem; max-width: 34rem; margin: 0 0 1.75rem; }
+  .lead strong { color: var(--text); font-weight: 600; }
+  .ctas { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .7rem 1.1rem; border-radius: 8px; font-weight: 600; font-size: .95rem;
+    border: 1px solid var(--line); color: var(--text); background: var(--ink-2);
+    cursor: pointer; font-family: var(--font-body);
+  }
+  .btn:hover { border-color: var(--accent); text-decoration: none; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #0e1220; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  /* Terminal */
+  .term {
+    background: #0a0d18; border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .45); overflow: hidden; min-width: 0;
+  }
+  .term-bar { display: flex; align-items: center; gap: .45rem; padding: .7rem .9rem; border-bottom: 1px solid var(--line); background: var(--ink-2); }
+  .term-bar i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+  .term-bar i:nth-child(1) { background: #ff5f56; } .term-bar i:nth-child(2) { background: #ffbd2e; } .term-bar i:nth-child(3) { background: #27c93f; }
+  .term-bar span { margin-left: auto; margin-right: auto; font-family: var(--font-mono); font-size: .75rem; color: var(--muted); }
+  .term pre { margin: 0; padding: 1.1rem 1.2rem 1.3rem; font-family: var(--font-mono); font-size: .82rem; line-height: 1.75; color: var(--text); white-space: pre-wrap; overflow-x: auto; }
+  .p { color: var(--ok); } .c { color: var(--accent); } .m { color: var(--muted); } .a { color: var(--amber); }
+  .cursor { display: inline-block; width: .55em; height: 1.05em; background: var(--text); vertical-align: -.15em; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Sections */
+  section { padding-block: 4rem; border-top: 1px solid var(--line); }
+  .cmd { font-family: var(--font-mono); font-size: .85rem; color: var(--muted); margin: 0 0 .5rem; }
+  .cmd b { color: var(--ok); font-weight: 500; }
+  h2 { font-size: clamp(1.6rem, 3vw, 2rem); letter-spacing: -.015em; margin: 0 0 2rem; font-weight: 700; text-wrap: balance; }
+
+  /* Services */
+  .services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .service { padding: 1.4rem; border: 1px solid var(--line); border-radius: 10px; background: var(--ink-2); }
+  .service h3 { margin: 0 0 .4rem; font-size: 1.05rem; display: flex; align-items: center; gap: .6rem; }
+  .service h3 code { font-family: var(--font-mono); font-size: .75rem; color: var(--accent); background: var(--accent-soft); padding: .15rem .45rem; border-radius: 5px; font-weight: 500; }
+  .service p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+  /* Projets */
+  .feature { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem; align-items: center; margin-bottom: 2.5rem; }
+  .shot { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--ink-2); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .tag { font-family: var(--font-mono); font-size: .72rem; color: var(--amber); letter-spacing: .06em; text-transform: uppercase; margin: 0 0 .5rem; }
+  .feature h3, .project h3 { margin: 0 0 .6rem; font-size: 1.35rem; letter-spacing: -.01em; }
+  .feature p, .project p { color: var(--muted); margin: 0 0 1rem; }
+  .points { list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: .45rem; font-size: .93rem; }
+  .points li { padding-left: 1.3rem; position: relative; }
+  .points li::before { content: "›"; position: absolute; left: 0; color: var(--accent); font-family: var(--font-mono); font-weight: 700; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.2rem; padding: 0; list-style: none; }
+  .chips li { font-family: var(--font-mono); font-size: .74rem; padding: .2rem .55rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+  .links { display: flex; gap: 1.1rem; flex-wrap: wrap; font-weight: 600; font-size: .93rem; }
+
+  .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .project { padding: 1.5rem; border: 1px solid var(--line); border-radius: 10px; background: var(--ink-2); display: flex; flex-direction: column; }
+  .project h3 { font-size: 1.15rem; }
+  .project .links { margin-top: auto; }
+
+  /* Stack */
+  .stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; }
+  .stack div { padding: 1.2rem; border-left: 2px solid var(--line); }
+  .stack h3 { font-family: var(--font-mono); font-size: .78rem; color: var(--amber); text-transform: uppercase; letter-spacing: .08em; margin: 0 0 .6rem; font-weight: 500; }
+  .stack p { margin: 0; color: var(--text); font-size: .93rem; line-height: 1.8; }
+
+  /* Parcours */
+  .log { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .log li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.5rem; padding: 1rem 0; border-bottom: 1px dashed var(--line); }
+  .log li:last-child { border-bottom: 0; }
+  .log time { font-family: var(--font-mono); font-size: .85rem; color: var(--accent); font-variant-numeric: tabular-nums; padding-top: .1rem; }
+  .log strong { display: block; font-weight: 600; }
+  .log span { color: var(--muted); font-size: .93rem; }
+
+  /* Contact */
+  .contact { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: center; padding: 2rem; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(135deg, var(--ink-2), #1a1f3a); }
+  .contact h2 { margin-bottom: .5rem; }
+  .contact p { margin: 0; color: var(--muted); }
+  .email { font-family: var(--font-mono); font-size: .95rem; color: var(--text); user-select: all; }
+  .contact .ctas { justify-content: flex-end; }
+  .copied { font-family: var(--font-mono); font-size: .8rem; color: var(--ok); min-height: 1.2em; margin-top: .5rem; text-align: right; }
+
+  footer .wrap { padding-block: 2rem 3rem; color: var(--muted); font-size: .85rem; font-family: var(--font-mono); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+
+  /* ---------- Effets et animations ---------- */
+  /* Lueur ambiante derrière le terminal */
+  .hero { position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; width: 560px; height: 560px; right: -120px; top: -80px;
+    background: radial-gradient(circle, rgba(139, 147, 255, .22), transparent 65%);
+    filter: blur(10px); pointer-events: none; animation: glow 9s ease-in-out infinite alternate;
+  }
+  .hero .wrap { position: relative; }
+  @keyframes glow { from { transform: translate(0, 0) scale(1); opacity: .8; } to { transform: translate(-60px, 40px) scale(1.12); opacity: 1; } }
+
+  /* Grille discrète qui dérive lentement */
+  .hero::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(139,147,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(139,147,255,.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 70%);
+    animation: drift 30s linear infinite;
+  }
+  @keyframes drift { to { background-position: 48px 48px, 48px 48px; } }
+
+  /* Terminal : léger flottement */
+  .term { animation: float 7s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-6px); } }
+  #typed { color: var(--accent); }
+
+  /* Cartes : survol */
+  .service, .project, .stack div, .shot { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+  .service:hover, .project:hover { transform: translateY(-4px); border-color: rgba(139, 147, 255, .55); box-shadow: 0 14px 34px rgba(0, 0, 0, .35), 0 0 0 1px rgba(139,147,255,.15); }
+  .stack div:hover { border-left-color: var(--accent); transform: translateX(3px); }
+  .shot img { transition: transform .6s ease; }
+  .shot:hover img { transform: scale(1.03); }
+  .chips li { transition: color .2s, border-color .2s, background .2s; }
+  .chips li:hover { color: var(--text); border-color: var(--accent); background: var(--accent-soft); }
+  .links a { transition: letter-spacing .2s; }
+  .links a:hover { letter-spacing: .01em; }
+  .btn { transition: transform .15s ease, border-color .2s, filter .2s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(0) scale(.98); }
+  .avatar { transition: box-shadow .3s; }
+  .avatar:hover { box-shadow: 0 0 0 6px rgba(139, 147, 255, .25); }
+
+  /* Apparition au défilement : uniquement un glissement, le contenu reste visible */
+  .reveal { transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+  .reveal.pending { transform: translateY(18px); }
+
+  /* Lien actif dans la navigation */
+  .nav a { position: relative; transition: color .2s; }
+  .nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -6px; height: 2px; background: var(--accent); transition: right .25s ease; }
+  .nav a.active { color: var(--text); }
+  .nav a.active::after, .nav a:hover::after { right: 0; }
+
+  /* Barre de progression de lecture */
+  .progress { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; height: 2px; width: 100%; background: linear-gradient(90deg, var(--accent), var(--amber)); transform-origin: 0 50%; transform: scaleX(0); z-index: 20; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero::before, .hero::after, .term { animation: none; }
+    .reveal, .reveal.pending { transform: none; transition: none; }
+    .service:hover, .project:hover, .stack div:hover, .btn:hover, .shot:hover img { transform: none; }
+  }
+
+
+  /* Indicateur de défilement : souris animée */
+  .scroll-hint {
+    display: flex; flex-direction: column; align-items: center; gap: .5rem;
+    width: max-content; margin: 0 auto; padding-block: 0 2.5rem;
+    color: var(--muted); font-family: var(--font-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
+    position: relative; z-index: 1;
+  }
+  .scroll-hint:hover { color: var(--text); text-decoration: none; }
+  .mouse { width: 24px; height: 38px; border: 2px solid currentColor; border-radius: 14px; position: relative; opacity: .85; }
+  .mouse::before {
+    content: ""; position: absolute; left: 50%; top: 7px; width: 4px; height: 8px; margin-left: -2px;
+    border-radius: 2px; background: var(--accent); animation: wheel 1.8s ease-in-out infinite;
+  }
+  .scroll-hint .chev { width: 10px; height: 10px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin-top: -4px; animation: chev 1.8s ease-in-out infinite; }
+  @keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(12px); opacity: 0; } 100% { transform: translateY(0); opacity: 0; } }
+  @keyframes chev { 0%, 100% { transform: translateY(0) rotate(45deg); opacity: .4; } 50% { transform: translateY(4px) rotate(45deg); opacity: 1; } }
+  .scroll-hint.hidden { opacity: 0; pointer-events: none; transition: opacity .4s; }
+  .scroll-hint { transition: opacity .4s; }
+  @media (prefers-reduced-motion: reduce) { .mouse::before, .scroll-hint .chev { animation: none; } }
+
+
+  /* Goutte d'eau qui descend la page en suivant le défilement */
+  .drip {
+    position: fixed; z-index: 15; pointer-events: none;
+    right: max(18px, calc(env(safe-area-inset-right, 0px) + 18px));
+    top: calc(env(safe-area-inset-top, 0px) + 84px);
+    bottom: 40px; width: 22px;
+  }
+  .drip-track { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; border-radius: 2px; background: var(--line); opacity: .6; }
+  .drip-trail { position: absolute; left: 50%; top: 0; width: 2px; margin-left: -1px; height: 0; border-radius: 2px; background: linear-gradient(180deg, rgba(139,147,255,0), var(--accent)); }
+  .drop { position: absolute; left: 50%; top: 0; width: 18px; height: 26px; margin-left: -9px; will-change: transform; filter: drop-shadow(0 4px 10px rgba(139, 147, 255, .45)); }
+  .drop svg { width: 100%; height: 100%; display: block; transform-origin: 50% 85%; }
+  .ripple { position: absolute; left: 50%; width: 10px; height: 4px; margin-left: -5px; border: 1.5px solid var(--accent); border-radius: 50%; opacity: 0; animation: ripple 1s ease-out forwards; }
+  @keyframes ripple { 0% { transform: scale(.4); opacity: .9; } 100% { transform: scale(4); opacity: 0; } }
+  @media (max-width: 520px) { .drip { right: 6px; width: 16px; } .drop { width: 13px; height: 19px; margin-left: -6.5px; } }
+  @media (prefers-reduced-motion: reduce) { .drip { display: none; } }
+
+  @media (max-width: 860px) {
+    .hero .wrap, .feature, .contact { grid-template-columns: minmax(0, 1fr); }
+    .hero .wrap { padding-block: 3rem; gap: 2rem; }
+    .services, .projects { grid-template-columns: minmax(0, 1fr); }
+    .stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .contact .ctas { justify-content: flex-start; }
+    .copied { text-align: left; }
+  }
+  @media (max-width: 520px) {
+    .nav ul { display: none; }
+    .stack { grid-template-columns: minmax(0, 1fr); }
+    .log li { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } html { scroll-behavior: auto; } }
+</style>
+<meta property="og:title" content="Rabi Marhoum, développeur Full Stack .NET / Angular">
+<meta property="og:description" content="Applications web robustes pour les PME du Québec : API ASP.NET Core, Angular, données et IA.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://forcetranquille.github.io/">
+<meta property="og:image" content="https://forcetranquille.github.io/hotelsolution.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1220'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' fill='%238b93ff'%3E%3E_%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="drip" id="drip" aria-hidden="true">
+  <div class="drip-track"></div>
+  <div class="drip-trail" id="drip-trail"></div>
+  <div class="drop" id="drop">
+    <svg viewBox="0 0 30 44"><defs>
+      <linearGradient id="dropFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9beff"/><stop offset="1" stop-color="#6a72f0"/></linearGradient>
+    </defs>
+      <path d="M15 1 C15 1 2 18 2 29 a13 13 0 0 0 26 0 C28 18 15 1 15 1 Z" fill="url(#dropFill)"/>
+      <ellipse cx="10" cy="29" rx="3" ry="5" fill="#ffffff" opacity=".45"/>
+    </svg>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">rabi<span>@</span>forcetranquille</a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <div class="identity">
+          <img class="avatar" src="rabi.jpg" width="160" height="160" alt="Portrait de Rabi Marhoum">
+          <p class="eyebrow"><span class="dot"></span>Disponible pour des mandats freelance</p>
+        </div>
+        <h1>Rabi Marhoum, développeur Full&nbsp;Stack .NET&nbsp;/&nbsp;Angular</h1>
+        <p class="lead">Je conçois des <strong>applications web robustes</strong> pour les PME du Québec : API sécurisées en ASP.NET Core, interfaces Angular, pipelines de données et intégration d'IA.</p>
+        <div class="ctas">
+          <a class="btn primary" href="#projets">Voir mes projets</a>
+          <a class="btn" href="https://www.linkedin.com/in/rabimarhoum/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/></svg>
+            LinkedIn
+          </a>
+          <a class="btn" href="https://github.com/ForceTranquille" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="term" role="img" aria-label="Terminal : profil de Rabi Marhoum">
+        <div class="term-bar"><i></i><i></i><i></i><span>~/portfolio</span></div>
+<pre><span class="p">rabi@forcetranquille</span><span class="m">:~$</span> <span class="c">whoami</span>
+Développeur Full Stack · .NET / Angular · Données &amp; IA
+
+<span class="p">rabi@forcetranquille</span><span class="m">:~$</span> <span class="c">cat profil.txt</span>
+<span class="a">lieu      </span> Sainte-Julienne, Lanaudière (QC)
+<span class="a">statut    </span> Freelance
+<span class="a">formation </span> AEC Solutions d'IA, Bois-de-Boulogne
+
+<span class="p">rabi@forcetranquille</span><span class="m">:~$</span> <span class="c">dotnet test</span>
+<span class="m">Hotel.Tests</span>  <span class="p">Réussi : 13</span>  Échoué : 0
+
+<span class="p">rabi@forcetranquille</span><span class="m">:~$</span> <span id="typed"></span><span class="cursor"></span></pre>
+      </div>
+    </div>
+    <a class="scroll-hint" id="scroll-hint" href="#services" aria-label="Défiler vers les services">
+      <span class="mouse" aria-hidden="true"></span>
+      <span class="chev" aria-hidden="true"></span>
+      Défiler
+    </a>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <p class="cmd"><b>$</b> cat services.txt</p>
+      <h2>Ce que je livre</h2>
+      <div class="services">
+        <article class="service">
+          <h3>Applications web <code>.NET · Angular</code></h3>
+          <p>Applications sur mesure de bout en bout : authentification, tableaux de bord, gestion des données, déploiement.</p>
+        </article>
+        <article class="service">
+          <h3>API et intégrations <code>REST · Kafka</code></h3>
+          <p>API ASP.NET Core sécurisées par JWT, et connexion de vos systèmes existants entre eux.</p>
+        </article>
+        <article class="service">
+          <h3>Pipelines de données <code>SQL · Power BI</code></h3>
+          <p>Collecte, validation et stockage de données (SQL Server, PostgreSQL, MongoDB), puis visualisation.</p>
+        </article>
+        <article class="service">
+          <h3>Intégration d'IA <code>Python · LLM</code></h3>
+          <p>Automatisation de tâches et assistants IA intégrés à vos applications.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="projets">
+    <div class="wrap">
+      <p class="cmd"><b>$</b> ls projets/ --vedette</p>
+      <h2>Projets</h2>
+
+      <article class="feature">
+        <div class="shot">
+          <img src="hotelsolution.jpg" width="1200" height="750" alt="Tableau de bord de HotelSolution : réservations, revenus, taux d'occupation et liste des séjours" loading="lazy">
+        </div>
+        <div>
+          <p class="tag">Application complète · API + interface</p>
+          <h3>HotelSolution</h3>
+          <p>Gestion hôtelière : chambres, clients, réservations, factures et paiements, avec un tableau de bord qui calcule le taux d'occupation réel.</p>
+          <ul class="points">
+            <li>Clean Architecture en 4 couches, règle de chevauchement des séjours dans le domaine</li>
+            <li>Toutes les routes protégées par JWT, aucun secret dans le code</li>
+            <li>13 tests unitaires sur la logique de réservation</li>
+          </ul>
+          <ul class="chips">
+            <li>.NET 10</li><li>EF Core</li><li>SQL Server</li><li>Angular 21</li><li>JWT</li><li>MSTest</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/ForceTranquille/HotelSolution-API" target="_blank" rel="noopener">Code de l'API →</a>
+            <a href="https://github.com/ForceTranquille/HotelSolution-Web" target="_blank" rel="noopener">Code de l'interface →</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="projects">
+        <article class="project">
+          <p class="tag">Ingénierie de données</p>
+          <h3>Observatoire énergie Québec</h3>
+          <p>Pipeline de bout en bout sur 5 sources (demande électrique, pannes d'Hydro-Québec, météo) pour comparer Montréal et Lanaudière.</p>
+          <ul class="chips">
+            <li>Python</li><li>Kafka KRaft</li><li>MongoDB</li><li>PostgreSQL</li><li>Power BI</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/ForceTranquille/observatoire_energie_qc" target="_blank" rel="noopener">Voir le code →</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <p class="tag">SaaS · Paiements</p>
+          <h3>SaasSolution</h3>
+          <p>Base d'application SaaS : clients, abonnements et factures gérés avec Stripe, webhooks de paiement et espace d'administration.</p>
+          <ul class="chips">
+            <li>.NET 10</li><li>Clean Architecture</li><li>Stripe</li><li>JWT</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/ForceTranquille/SaasSolution" target="_blank" rel="noopener">Voir le code →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="wrap">
+      <p class="cmd"><b>$</b> cat stack.json</p>
+      <h2>Technologies</h2>
+      <div class="stack">
+        <div><h3>Backend</h3><p>C# · .NET 10<br>ASP.NET Core · ASP.NET 4.5<br>Entity Framework<br>Java · Java EE · Hibernate<br>Python</p></div>
+        <div><h3>Frontend</h3><p>Angular · stack MEAN<br>JavaScript · TypeScript<br>Java Swing<br>HTML · CSS</p></div>
+        <div><h3>API et intégration</h3><p>REST<br>SOAP · WCF<br>JWT<br>Kafka</p></div>
+        <div><h3>Données</h3><p>SQL Server · MySQL<br>Oracle · PostgreSQL<br>MongoDB<br>Power BI</p></div>
+        <div><h3>Méthodes et outils</h3><p>Scrum · Kanban<br>UML · IBM Rational<br>Azure DevOps · CI/CD<br>Octopus Deploy · Git<br>Cisco CCNA</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="parcours">
+    <div class="wrap">
+      <p class="cmd"><b>$</b> cat parcours.log</p>
+      <h2>Parcours</h2>
+      <ol class="log" reversed>
+        <li><time>2026</time><div><strong>AEC Solutions d'intelligence artificielle</strong><span>Collège de Bois-de-Boulogne, en cours</span></div></li>
+        <li><time>2021 – 2024</time><div><strong>Développeur, Morneau Shepell puis TELUS Santé</strong><span>ASP.NET, C#, API, XML, SQL, Kafka, Octopus Deploy</span></div></li>
+        <li><time>2020</time><div><strong>Technicien informatique</strong><span>Novitek International, Bureautech Laurentides</span></div></li>
+        <li><time>2020</time><div><strong>AEC Analyste-programmeur</strong><span>Collège de Bois-de-Boulogne : Java, Java EE, Swing, Hibernate, C#, ASP.NET, API REST, SOAP et WCF, stack MEAN avec Angular, Oracle, MySQL, SQL Server, MongoDB, conception UML avec IBM Rational, travail en Scrum</span></div></li>
+        <li><time>2007 – 2018</time><div><strong>Systèmes d'information et d'identité biométrique</strong><span>Secteur public (Maroc) : identification, systèmes d'information et télécommunications</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <p class="cmd"><b>$</b> ./contact.sh</p>
+          <h2>Un projet en tête ?</h2>
+          <p>Écrivez-moi : <span class="email" id="email">rabi.marhoum@outlook.com</span></p>
+        </div>
+        <div>
+          <div class="ctas">
+            <button class="btn primary" id="copy" type="button">Copier le courriel</button>
+            <a class="btn" href="https://www.linkedin.com/in/rabimarhoum/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+          <p class="copied" id="copied" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Rabi Marhoum</span>
+    <span>Sainte-Julienne, Lanaudière</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('copy').addEventListener('click', function () {
+    var email = document.getElementById('email').textContent;
+    var out = document.getElementById('copied');
+    function select() {
+      var r = document.createRange(); r.selectNodeContents(document.getElementById('email'));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      out.textContent = 'Courriel sélectionné : Ctrl+C pour copier';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(function () { out.textContent = 'Courriel copié'; }, select);
+    } else { select(); }
+  });
+
+  // Effets : commandes tapées dans le terminal, apparition des sections, navigation active, progression
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Le terminal tape des commandes en boucle (la page reste complète sans ce script)
+    var typed = document.getElementById('typed');
+    var cmds = ['git push origin master', 'ng build --configuration production', 'dotnet ef database update', 'docker compose up -d', './contact.sh'];
+    if (typed && !reduce) {
+      var i = 0, j = 0, erasing = false;
+      (function tick() {
+        var c = cmds[i];
+        if (!erasing) { j++; typed.textContent = c.slice(0, j); if (j === c.length) { erasing = true; return setTimeout(tick, 1800); } }
+        else { j--; typed.textContent = c.slice(0, j); if (j === 0) { erasing = false; i = (i + 1) % cmds.length; return setTimeout(tick, 400); } }
+        setTimeout(tick, erasing ? 28 : 65 + Math.random() * 50);
+      })();
+    }
+
+    // 2. Les blocs glissent légèrement en place quand ils arrivent à l'écran
+    var blocks = document.querySelectorAll('.service, .feature, .project, .stack div, .log li, .contact');
+    if ('IntersectionObserver' in window && !reduce) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      blocks.forEach(function (b, k) {
+        var r = b.getBoundingClientRect();
+        b.classList.add('reveal');
+        if (r.top > window.innerHeight) { b.classList.add('pending'); b.style.transitionDelay = (k % 4) * 70 + 'ms'; io.observe(b); }
+      });
+    }
+
+    // 3. Lien actif dans la navigation + barre de progression
+    var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+    var bar = document.getElementById('progress');
+    function onScroll() {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
+      var hint = document.getElementById('scroll-hint');
+      if (hint) hint.classList.toggle('hidden', h.scrollTop > 80);
+      var current = '';
+      links.forEach(function (a) {
+        var sec = document.querySelector(a.getAttribute('href'));
+        if (sec && sec.getBoundingClientRect().top < window.innerHeight * 0.35) current = a.getAttribute('href');
+      });
+      links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === current && current !== '#top'); });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+
+  // Goutte d'eau : elle suit le défilement avec un peu d'inertie, s'étire quand on descend vite
+  // et fait des ronds dans l'eau quand on s'arrête.
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var drip = document.getElementById('drip'), drop = document.getElementById('drop'), trail = document.getElementById('drip-trail');
+    if (!drip || !drop) return;
+    var svg = drop.querySelector('svg');
+    var y = 0, target = 0, vel = 0, moving = false, lastRipple = 0;
+    function measure() {
+      var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+      var p = max > 0 ? h.scrollTop / max : 0;
+      target = p * (drip.clientHeight - drop.offsetHeight);
+    }
+    function ripple(at) {
+      var r = document.createElement('span'); r.className = 'ripple';
+      r.style.top = (at + drop.offsetHeight - 3) + 'px';
+      drip.appendChild(r); setTimeout(function () { r.remove(); }, 1000);
+    }
+    function frame(t) {
+      var prev = y;
+      y += (target - y) * 0.12;
+      vel = y - prev;
+      var speed = Math.min(Math.abs(vel), 30);
+      var stretch = 1 + speed / 25, squash = 1 - speed / 70;
+      drop.style.transform = 'translateY(' + y.toFixed(1) + 'px)';
+      svg.style.transform = 'scale(' + squash.toFixed(3) + ',' + (vel >= 0 ? stretch : 1 / stretch).toFixed(3) + ')';
+      if (trail) trail.style.height = Math.max(0, y + 6).toFixed(1) + 'px';
+      if (speed > 1.5) moving = true;
+      else if (moving && speed < .15 && t - lastRipple > 600) { moving = false; lastRipple = t; ripple(y); setTimeout(function () { ripple(y); }, 180); }
+      requestAnimationFrame(frame);
+    }
+    window.addEventListener('scroll', measure, { passive: true });
+    window.addEventListener('resize', measure);
+    measure(); y = target;
+    requestAnimationFrame(frame);
+  })();
+</script>
+</body>
+</html>
