@@ -78,11 +78,29 @@
 
   /* Hero */
   .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 3rem; align-items: center; padding-block: 4.5rem 2.5rem; }
-  .identity { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
-  .identity .eyebrow { margin: 0; }
   .avatar { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--line); box-shadow: 0 0 0 4px var(--accent-soft); flex-shrink: 0; }
-  .eyebrow { font-family: var(--font-mono); font-size: .8rem; color: var(--amber); letter-spacing: .04em; margin: 0 0 1rem; }
-  .eyebrow .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-right: .5rem; vertical-align: middle; box-shadow: 0 0 0 4px rgba(95, 211, 162, .15); }
+  .eyebrow { margin: 0 0 1rem; }
+  .status-badge {
+    display: inline-flex; align-items: center; gap: .55rem;
+    padding: .38rem .85rem .38rem .7rem;
+    border: 1px solid rgba(95, 211, 162, .35); border-radius: 999px;
+    background: rgba(95, 211, 162, .08);
+    font-family: var(--font-mono); font-size: .78rem; font-weight: 500; letter-spacing: .02em;
+    color: #9be7c6; white-space: nowrap;
+  }
+  .status-badge .dot {
+    position: relative; width: 8px; height: 8px; flex-shrink: 0;
+    border-radius: 50%; background: var(--ok);
+  }
+  .status-badge .dot::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%;
+    background: var(--ok); animation: pulse 2s ease-out infinite;
+  }
+  @keyframes pulse { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.8); opacity: 0; } }
+  .identity { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .identity .who { display: flex; flex-direction: column; gap: .45rem; }
+  .identity .who .name { font-family: var(--font-mono); font-size: .8rem; color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { .status-badge .dot::after { animation: none; } }
   h1 { font-size: clamp(2.3rem, 5vw, 3.4rem); line-height: 1.08; font-weight: 700; letter-spacing: -.02em; margin: 0 0 1rem; text-wrap: balance; }
   .lead { color: var(--muted); font-size: 1.1rem; max-width: 34rem; margin: 0 0 1.75rem; }
   .lead strong { color: var(--text); font-weight: 600; }
@@ -318,7 +336,10 @@
       <div>
         <div class="identity">
           <img class="avatar" src="rabi.jpg" width="160" height="160" alt="Portrait de Rabi Marhoum">
-          <p class="eyebrow"><span class="dot"></span>Disponible pour des mandats freelance</p>
+          <div class="who">
+            <span class="status-badge"><span class="dot" aria-hidden="true"></span>Disponible pour des mandats freelance</span>
+            <span class="name">Sainte-Julienne · Lanaudière, QC</span>
+          </div>
         </div>
         <h1>Rabi Marhoum, développeur Full&nbsp;Stack .NET&nbsp;/&nbsp;Angular</h1>
         <p class="lead">Je conçois des <strong>applications web robustes</strong> pour les PME du Québec : API sécurisées en ASP.NET Core, interfaces Angular, pipelines de données et intégration d'IA.</p>
