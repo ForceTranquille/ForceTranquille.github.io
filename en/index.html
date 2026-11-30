@@ -157,16 +157,6 @@
   .chips li { font-family: var(--font-mono); font-size: .74rem; padding: .2rem .55rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
   .links { display: flex; gap: 1.1rem; flex-wrap: wrap; font-weight: 600; font-size: .93rem; }
 
-  /* JobTracker-AI : aperçu façon terminal (illustration du fonctionnement, pas une capture) */
-  .shot--term { background: #0b0f1c; }
-  .shot--term .term-bar { background: var(--ink-2); }
-  .jt-run { margin: 0; padding: 1.4rem 1.5rem 1.6rem; list-style: none; font-family: var(--font-mono); font-size: .9rem; line-height: 2.05; color: var(--text); }
-  .jt-run li { display: flex; gap: .7rem; align-items: baseline; }
-  .jt-run .p { color: var(--ok); }
-  .jt-run .ok { color: var(--ok); }
-  .jt-run .go { color: var(--amber); }
-  .jt-run .m { color: var(--muted); }
-  @media (max-width: 520px) { .jt-run { font-size: .78rem; padding: 1.1rem 1.1rem 1.2rem; } }
   .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .project { padding: 1.5rem; border: 1px solid var(--line); border-radius: 10px; background: var(--ink-2); display: flex; flex-direction: column; }
   .project h3 { font-size: 1.15rem; }
@@ -504,7 +494,6 @@
     .term { animation: none; border-radius: 10px; }
     .term pre { font-size: .7rem; line-height: 1.7; padding: .9rem .95rem 1.05rem; }
     .term-bar span { font-size: .68rem; }
-    .shot--term .jt-run li { gap: .55rem; }
     .feature, .project { min-width: 0; }
     .service h3 { flex-wrap: wrap; row-gap: .35rem; }
     .service h3 code { white-space: nowrap; }
@@ -630,16 +619,8 @@ Full Stack Developer · .NET / Angular · Data &amp; AI
       <h2>Projects</h2>
 
       <article class="feature">
-        <div class="shot shot--term" role="img" aria-label="How JobTracker-AI works: job collection, AI analysis, scoring and alerts">
-          <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/jobtracker-ai</span></div>
-          <ul class="jt-run" aria-hidden="true">
-              <li><span class="p">$</span><span>jobtracker collect</span></li>
-              <li><span class="ok">✓</span><span class="m">Adzuna + Jooble · active searches</span></li>
-              <li><span class="ok">✓</span><span class="m">Skills extracted by Claude</span></li>
-              <li><span class="ok">✓</span><span class="m">Match score against the profile</span></li>
-              <li><span class="ok">✓</span><span class="m">Tailored résumé and letter · Word and PDF</span></li>
-              <li><span class="go">→</span><span>Alert for matches of 80% and up</span></li>
-          </ul>
+        <div class="shot">
+          <img src="../jobtracker.jpg" width="1600" height="1000" alt="JobTracker-AI suggested jobs page: postings ranked by match score, with work mode, search and strengths (demo data)" loading="lazy">
         </div>
         <div>
           <p class="tag">Full application · AI · DevOps</p>
