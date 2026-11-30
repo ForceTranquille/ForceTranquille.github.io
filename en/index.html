@@ -480,6 +480,35 @@
     .log li { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
   }
   @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } html { scroll-behavior: auto; } }
+
+  /* ---------- Responsive : passe finale (téléphone et tablette) ----------
+     Marges égales, couloir à droite pour la goutte du bord, rien ne touche les bords de l'écran. */
+  @media (max-width: 860px) {
+    .hero .wrap { padding-block: 2.75rem 2rem; }
+    .term { max-width: 640px; }
+  }
+  @media (max-width: 520px) {
+    /* même couloir à droite que les sections : le contenu s'arrête avant la goutte du bord */
+    .hero .wrap { padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(34px, calc(env(safe-area-inset-right, 0px) + 34px)); }
+    section .wrap, footer .wrap { padding-left: max(18px, env(safe-area-inset-left, 0px)); }
+    .identity { flex-wrap: nowrap; gap: .85rem; margin-bottom: 1.25rem; }
+    .avatar { width: 64px; height: 64px; }
+    .identity .who { min-width: 0; gap: .35rem; }
+    .status-badge { font-size: .68rem; white-space: normal; line-height: 1.35; padding: .32rem .7rem .32rem .6rem; }
+    .identity .who .name { font-size: .74rem; }
+    h1 { font-size: clamp(1.9rem, 8.4vw, 2.35rem); margin-bottom: .85rem; }
+    .lead { font-size: 1rem; margin-bottom: 1.4rem; }
+    .ctas { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+    .ctas .btn { justify-content: center; }
+    .ctas .btn.primary { grid-column: 1 / -1; }
+    .term { animation: none; border-radius: 10px; }
+    .term pre { font-size: .7rem; line-height: 1.7; padding: .9rem .95rem 1.05rem; }
+    .term-bar span { font-size: .68rem; }
+    .shot--term .jt-run li { gap: .55rem; }
+    .feature, .project { min-width: 0; }
+    .service h3 { flex-wrap: wrap; row-gap: .35rem; }
+    .service h3 code { white-space: nowrap; }
+  }
 </style>
 <meta property="og:title" content="Rabi Marhoum, Full Stack .NET / Angular developer">
 <meta property="og:description" content="Robust web applications for businesses: ASP.NET Core APIs, Angular, data and AI.">
