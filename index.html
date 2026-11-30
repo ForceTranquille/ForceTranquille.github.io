@@ -323,10 +323,12 @@
     .tl-splash { transform: translateX(-18px) scale(.75); }
   }
   @media (max-width: 520px) {
-    /* même x que la ligne de la goutte du bord (right 10px + 8px) */
-    .tl { --tl-x: calc(100% + max(16px, env(safe-area-inset-right, 0px)) - 18px); }
-    .tl-item { padding-right: 1.6rem; }
-    .tl-node { width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 8px; font-size: .6rem; }
+    /* Couloir réservé à droite pour la goutte : le contenu s'arrête avant la ligne, jamais dessus */
+    section .wrap { padding-right: max(34px, calc(env(safe-area-inset-right, 0px) + 34px)); }
+    /* même x que la ligne de la goutte du bord (right 8px + 8px) */
+    .tl { --tl-x: calc(100% + max(34px, calc(env(safe-area-inset-right, 0px) + 34px)) - 16px); }
+    .tl-item { padding-right: 0; }
+    .tl-node { width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 6px; font-size: .5rem; }
     .tl-drop { width: 16px; height: 23px; margin-left: -8px; margin-top: -19px; }
   }
   /* Quand la frise est à l'écran, la ligne du bord s'efface : il ne reste qu'une ligne et une goutte */
@@ -474,7 +476,7 @@
   .drop svg { width: 100%; height: 100%; display: block; transform-origin: 50% 85%; }
   .ripple { position: absolute; left: 50%; width: 10px; height: 4px; margin-left: -5px; border: 1.5px solid var(--accent); border-radius: 50%; opacity: 0; animation: ripple 1s ease-out forwards; }
   @keyframes ripple { 0% { transform: scale(.4); opacity: .9; } 100% { transform: scale(4); opacity: 0; } }
-  @media (max-width: 520px) { .drip { right: 10px; width: 16px; } .drop { width: 13px; height: 19px; margin-left: -6.5px; } }
+  @media (max-width: 520px) { .drip { right: max(8px, calc(env(safe-area-inset-right, 0px) + 8px)); width: 16px; } .drop { width: 13px; height: 19px; margin-left: -6.5px; } }
   @media (prefers-reduced-motion: reduce) { .drip { display: none; } }
 
   @media (max-width: 860px) {
@@ -975,15 +977,23 @@ Développeur Full Stack · .NET / Angular · Données &amp; IA
     }
     function handoff(now) {
       if (!flyer) return;
-      var want = !splashed && target > 2;
+      // Trois états : 'bord' (avant la frise), 'frise' (la goutte descend) et 'eau' (tombée sur la dernière
+      // carte). Dans l'état 'eau', aucune goutte ne revient sur le bord : il n'y en a qu'une, et elle est tombée.
+      var etat = target <= 2 ? 'bord' : splashed ? 'eau' : 'frise';
       if (active === null) {                          // premier affichage : pas de vol, on place la bonne goutte
-        active = want;
-        if (want) { edge.style.opacity = '0'; edgeDrop.style.visibility = 'hidden'; } else drop.classList.add('away');
-      } else if (want !== active) {
-        active = want;
-        if (want) startFly(true);
-        else if (splashed) { fly = null; flyer.style.display = 'none'; drop.classList.add('away'); showEdge(true); }
-        else { startFly(false); edge.style.opacity = ''; }
+        active = etat;
+        if (etat === 'bord') drop.classList.add('away');
+        else { edge.style.opacity = '0'; edgeDrop.style.visibility = 'hidden'; if (etat === 'eau') drop.classList.add('away'); }
+      } else if (etat !== active) {
+        var avant = active; active = etat;
+        if (etat === 'frise') {
+          if (avant === 'bord') startFly(true);
+          else { fly = null; flyer.style.display = 'none'; drop.classList.remove('away'); }   // on remonte depuis l'eau
+        } else if (etat === 'eau') {
+          fly = null; flyer.style.display = 'none'; drop.classList.add('away');
+          edge.style.opacity = '0'; edgeDrop.style.visibility = 'hidden';
+        } else if (avant === 'frise') { startFly(false); edge.style.opacity = ''; }
+        else { fly = null; flyer.style.display = 'none'; drop.classList.add('away'); showEdge(true); }   // retour en haut depuis l'eau
       }
       if (!fly) return;
       var to = box(fly.toTl ? drop : edgeDrop), f = fly.from;
