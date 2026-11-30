@@ -249,8 +249,8 @@
   .tech-card { grid-column: span 2; }
   .tech-card:nth-child(4), .tech-card:nth-child(5) { grid-column: span 3; }
 
-  /* Sol : la goutte s'écrase en bas de la frise et laisse une flaque */
-  .tl { padding-bottom: 3.5rem; }
+  /* Eau : la goutte s'arrête sur la dernière carte et tombe dans l'eau */
+  .tl { padding-bottom: .5rem; }
   .tl-ground { position: absolute; left: 50%; bottom: 0; width: 0; height: 0; pointer-events: none; }
   .tl-puddle {
     position: absolute; left: 0; top: -4px; width: 140px; height: 16px; margin-left: -70px; border-radius: 50%;
@@ -267,8 +267,22 @@
     border: 1.5px solid rgba(185,190,255,.8); opacity: 0;
   }
   .tl.splashed .tl-ring { animation: tl-ring 1.6s ease-out forwards; }
-  .tl.splashed .tl-ring:nth-of-type(2) { animation-delay: .25s; }
-  .tl.splashed .tl-ring:nth-of-type(3) { animation-delay: .5s; }
+  .tl.splashed .tl-ring:nth-of-type(2) { animation-delay: .3s; }
+  .tl.splashed .tl-ring:nth-of-type(3) { animation-delay: .95s; }   /* vague du rebond */
+  /* Rebond : une petite goutte remonte de l'eau puis retombe */
+  .tl-jet { position: absolute; left: -3.5px; top: -5px; width: 7px; height: 10px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: radial-gradient(circle at 35% 30%, #fff, #8b93ff 65%); opacity: 0; filter: drop-shadow(0 0 6px rgba(139,147,255,.7)); }
+  .tl.splashed .tl-jet { animation: tl-jet .85s cubic-bezier(.3,.7,.4,1) .12s forwards; }
+  @keyframes tl-jet {
+    0%   { transform: translateY(0) scale(.4); opacity: 0; }
+    15%  { opacity: 1; }
+    45%  { transform: translateY(-38px) scale(1); }
+    85%  { transform: translateY(0) scale(.8); opacity: 1; }
+    100% { transform: translateY(2px) scale(.3); opacity: 0; }
+  }
+  /* La dernière carte encaisse l'impact comme une surface d'eau */
+  .tl.splashed .tl-item:last-child .tl-node { animation: tl-hit .7s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes tl-hit { 0% { transform: scale(1.06); } 25% { transform: scale(.84, .78); } 60% { transform: scale(1.14, 1.1); } 100% { transform: scale(1.06); } }
   @keyframes tl-ring { 0% { transform: scale(.3); opacity: .9; } 100% { transform: scale(3.6); opacity: 0; } }
   .tl-splash { position: absolute; left: 0; top: 0; }
   .tl-splash i {
@@ -292,7 +306,7 @@
   @keyframes drop-reform { from { scale: 0; opacity: 0; } to { scale: 1; opacity: 1; } }
   @media (prefers-reduced-motion: reduce) {
     .tl-puddle { transform: scaleX(1); opacity: 1; transition: none; }
-    .tl.splashed .tl-ring, .tl.splashed .tl-splash i { animation: none; }
+    .tl.splashed .tl-ring, .tl.splashed .tl-splash i, .tl.splashed .tl-jet, .tl.splashed .tl-item:last-child .tl-node { animation: none; }
   }
 
   /* Téléphone et tablette : la frise passe à droite, du même côté que la goutte du bord,
@@ -896,6 +910,20 @@ Développeur Full Stack · .NET / Angular · Données &amp; IA
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce || !drop) { items.forEach(function (i) { i.classList.add('on'); }); tl.classList.add('splashed'); return; }
     var svg = drop.querySelector('svg'), y = 0, target = 0, splashed = false;
+    var ground = tl.querySelector('.tl-ground');
+    if (ground && !ground.querySelector('.tl-jet')) { var jet = document.createElement('span'); jet.className = 'tl-jet'; ground.appendChild(jet); }
+    // La ligne s'arrête au centre du nœud de la dernière carte : c'est là que la goutte tombe dans l'eau
+    var lastNode = items.length ? items[items.length - 1].querySelector('.tl-node') : null, lineBottom = -1;
+    function layout() {
+      if (!lastNode) return;
+      var t = tl.getBoundingClientRect(), n = lastNode.getBoundingClientRect();
+      var b = Math.max(0, Math.round(tl.clientHeight - (n.top + n.height / 2 - t.top)));
+      if (b !== lineBottom) { lineBottom = b; line.style.bottom = b + 'px'; }
+    }
+    layout();
+    window.addEventListener('resize', layout);
+    window.addEventListener('load', layout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
     var edgeEl = document.getElementById('drip');
     function measure() {
       var r = line.getBoundingClientRect(), h = line.offsetHeight;
