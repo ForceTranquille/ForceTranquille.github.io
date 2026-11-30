@@ -282,12 +282,31 @@
     100% { transform: translate(var(--x), 2px) scale(.4); opacity: 0; }
   }
   .tl-drop { transition: opacity .12s; }
-  .tl.splashed .tl-drop { opacity: 0; }
+  .tl.splashed .tl-drop, .tl-drop.away { opacity: 0; transition: none; }
+  /* Goutte en vol entre le bord droit et la frise */
+  .drop-flyer { display: none; position: fixed; left: 0; top: 0; z-index: 16; pointer-events: none; will-change: transform;
+    filter: drop-shadow(0 6px 14px rgba(139,147,255,.6)); }
+  .drop-flyer svg { display: block; width: 100%; height: 100%; }
+  /* Nouvelle goutte qui se forme sur le bord après la flaque */
+  .drop.reform { animation: drop-reform .7s cubic-bezier(.2,.9,.3,1.3) both; transform-origin: 50% 0; }
+  @keyframes drop-reform { from { scale: 0; opacity: 0; } to { scale: 1; opacity: 1; } }
   @media (prefers-reduced-motion: reduce) {
     .tl-puddle { transform: scaleX(1); opacity: 1; transition: none; }
     .tl.splashed .tl-ring, .tl.splashed .tl-splash i { animation: none; }
   }
 
+  /* Téléphone et tablette : la frise passe à droite, du même côté que la goutte du bord,
+     pour que la goutte ne saute pas de droite à gauche en arrivant au parcours */
+  @media (max-width: 860px) {
+    #parcours { overflow-x: clip; }
+    .tl { --tl-x: calc(100% - 14px); }
+    .tl-item { padding-left: 0; padding-right: calc(14px + 2.2rem); }
+    .tl-card { transform: translateX(-14px); }
+    .tl-item.on .tl-card { transform: none; }
+    .tl-puddle { width: 56px; margin-left: -28px; }
+    .tl-ring { width: 36px; height: 8px; margin: -4px 0 0 -18px; }
+    .tl-splash { transform: translateX(-18px) scale(.75); }
+  }
   @media (max-width: 860px) {
     .techs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .tech-card, .tech-card:nth-child(4) { grid-column: span 1; }
@@ -884,13 +903,57 @@ Développeur Full Stack · .NET / Angular · Données &amp; IA
         var nodeY = n.top + n.height / 2 - lineTop;
         it.classList.toggle('on', y >= nodeY - 4);
       });
+      handoff(performance.now());
       requestAnimationFrame(frame);
     }
-    // la goutte du bord droit s'efface pendant que celle de la frise travaille
-    var edge = document.getElementById('drip');
-    if (edge && 'IntersectionObserver' in window) {
+    // Une seule goutte : celle du bord droit glisse jusqu'à la frise, la descend, s'écrase,
+    // puis une nouvelle goutte se forme sur le bord. Si on remonte, elle repart vers le bord.
+    var edge = document.getElementById('drip'), edgeDrop = document.getElementById('drop');
+    var flyer = null, fly = null, active = null;
+    if (edge && edgeDrop) {
       edge.style.transition = 'opacity .4s';
-      new IntersectionObserver(function (e) { edge.style.opacity = e[0].isIntersecting ? '0' : ''; }, { threshold: 0.25 }).observe(tl);
+      flyer = document.createElement('div');
+      flyer.className = 'drop-flyer'; flyer.setAttribute('aria-hidden', 'true');
+      flyer.innerHTML = svg.outerHTML;
+      document.body.appendChild(flyer);
+    }
+    function box(el) { var r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; }
+    function showEdge(reform) {
+      edge.style.opacity = ''; edgeDrop.style.visibility = '';
+      if (reform) { edgeDrop.classList.remove('reform'); void edgeDrop.offsetWidth; edgeDrop.classList.add('reform'); }
+    }
+    function startFly(toTl) {
+      var from = fly ? fly.cur : box(toTl ? edgeDrop : drop);
+      fly = { toTl: toTl, t0: performance.now(), from: from, cur: from };
+      edgeDrop.style.visibility = 'hidden'; drop.classList.add('away');
+      if (toTl) edge.style.opacity = '0';
+      flyer.style.display = 'block';
+    }
+    function handoff(now) {
+      if (!flyer) return;
+      var want = !splashed && target > 2;
+      if (active === null) {                          // premier affichage : pas de vol, on place la bonne goutte
+        active = want;
+        if (want) { edge.style.opacity = '0'; edgeDrop.style.visibility = 'hidden'; } else drop.classList.add('away');
+      } else if (want !== active) {
+        active = want;
+        if (want) startFly(true);
+        else if (splashed) { fly = null; flyer.style.display = 'none'; drop.classList.add('away'); showEdge(true); }
+        else { startFly(false); edge.style.opacity = ''; }
+      }
+      if (!fly) return;
+      var to = box(fly.toTl ? drop : edgeDrop), f = fly.from;
+      var k = Math.min(1, (now - fly.t0) / 620), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      var x = f.x + (to.x - f.x) * e, y = f.y + (to.y - f.y) * e - Math.sin(Math.PI * e) * 46;
+      var w = f.w + (to.w - f.w) * e, h = f.h + (to.h - f.h) * e;
+      flyer.style.width = w.toFixed(1) + 'px'; flyer.style.height = h.toFixed(1) + 'px';
+      flyer.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + ((to.x - f.x) * Math.sin(Math.PI * e) * -0.04).toFixed(1) + 'deg)';
+      fly.cur = { x: x, y: y, w: w, h: h };
+      if (k >= 1) {
+        flyer.style.display = 'none';
+        if (fly.toTl) drop.classList.remove('away'); else showEdge(false);
+        fly = null;
+      }
     }
     window.addEventListener('scroll', measure, { passive: true });
     window.addEventListener('resize', measure);
