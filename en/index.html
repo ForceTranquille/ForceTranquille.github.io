@@ -217,7 +217,7 @@
   .tl-item.on .tl-node::after { animation: tl-ripple .9s ease-out; }
   @keyframes tl-ripple { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(2.1); } }
   .tl-card { padding: 1.05rem 1.2rem; border: 1px solid var(--line); border-radius: 10px; background: var(--ink-2);
-    opacity: .45; transform: translateX(14px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1), border-color .4s; }
+    opacity: .82; transform: translateX(14px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1), border-color .4s; }
   .tl-item.on .tl-card { opacity: 1; transform: none; border-color: rgba(139,147,255,.35); }
   .tl-card time { display: inline-block; font-family: var(--font-mono); font-size: .78rem; color: var(--amber);
     font-variant-numeric: tabular-nums; margin-bottom: .35rem; letter-spacing: .02em; }
@@ -299,13 +299,27 @@
      pour que la goutte ne saute pas de droite à gauche en arrivant au parcours */
   @media (max-width: 860px) {
     #parcours { overflow-x: clip; }
-    .tl { --tl-x: calc(100% - 14px); }
-    .tl-item { padding-left: 0; padding-right: calc(14px + 2.2rem); }
-    .tl-card { transform: translateX(-14px); }
+    /* même x que la ligne de la goutte du bord (right 18px + 11px) */
+    .tl { --tl-x: calc(100% + max(16px, env(safe-area-inset-right, 0px)) - 29px); }
+    .tl-item { padding-left: 0; padding-right: calc(29px - max(16px, env(safe-area-inset-right, 0px)) + 1.6rem); }
+    .tl-card { transform: translateY(10px); }
     .tl-item.on .tl-card { transform: none; }
     .tl-puddle { width: 56px; margin-left: -28px; }
     .tl-ring { width: 36px; height: 8px; margin: -4px 0 0 -18px; }
     .tl-splash { transform: translateX(-18px) scale(.75); }
+  }
+  @media (max-width: 520px) {
+    /* même x que la ligne de la goutte du bord (right 10px + 8px) */
+    .tl { --tl-x: calc(100% + max(16px, env(safe-area-inset-right, 0px)) - 18px); }
+    .tl-item { padding-right: 1.6rem; }
+    .tl-node { width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 8px; font-size: .6rem; }
+    .tl-drop { width: 16px; height: 23px; margin-left: -8px; margin-top: -19px; }
+  }
+  /* Quand la frise est à l'écran, la ligne du bord s'efface : il ne reste qu'une ligne et une goutte */
+  .drip-track, .drip-trail { transition: opacity .45s ease; }
+  .drip.near-tl .drip-track, .drip.near-tl .drip-trail { opacity: 0; }
+  @media (max-width: 860px) {
+    section { padding-block: 2.75rem; }
   }
   @media (max-width: 860px) {
     .techs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -446,7 +460,7 @@
   .drop svg { width: 100%; height: 100%; display: block; transform-origin: 50% 85%; }
   .ripple { position: absolute; left: 50%; width: 10px; height: 4px; margin-left: -5px; border: 1.5px solid var(--accent); border-radius: 50%; opacity: 0; animation: ripple 1s ease-out forwards; }
   @keyframes ripple { 0% { transform: scale(.4); opacity: .9; } 100% { transform: scale(4); opacity: 0; } }
-  @media (max-width: 520px) { .drip { right: 6px; width: 16px; } .drop { width: 13px; height: 19px; margin-left: -6.5px; } }
+  @media (max-width: 520px) { .drip { right: 10px; width: 16px; } .drop { width: 13px; height: 19px; margin-left: -6.5px; } }
   @media (prefers-reduced-motion: reduce) { .drip { display: none; } }
 
   @media (max-width: 860px) {
@@ -495,7 +509,7 @@
       <ul>
         <li><a href="#services">Services</a></li>
         <li><a href="#projets">Projects</a></li>
-        <li><a href="#parcours">Experience</a></li>
+        <li><a href="#parcours">Background</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <nav class="lang" aria-label="Langue / Language"><a href="../" hreflang="fr">FR</a><a href="./" hreflang="en" aria-current="page">EN</a></nav>
@@ -665,8 +679,8 @@ Full Stack Developer · .NET / Angular · Data &amp; AI
 
   <section id="parcours">
     <div class="wrap">
-      <p class="cmd"><b>$</b> cat experience.log</p>
-      <h2>Experience</h2>
+      <p class="cmd"><b>$</b> cat background.log</p>
+      <h2>Background</h2>
       <div class="tl" id="tl">
         <div class="tl-line" aria-hidden="true"><div class="tl-fill"></div><div class="tl-drop"><svg viewBox="0 0 30 44" aria-hidden="true"><defs><linearGradient id="tlDrop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9ccff"/><stop offset="1" stop-color="#6a72f0"/></linearGradient></defs><path d="M15 1 C15 1 2 18 2 29 a13 13 0 0 0 26 0 C28 18 15 1 15 1 Z" fill="url(#tlDrop)"/><ellipse cx="10" cy="29" rx="3" ry="5" fill="#fff" opacity=".45"/></svg></div><div class="tl-ground" aria-hidden="true"><span class="tl-puddle"></span><span class="tl-ring"></span><span class="tl-ring"></span><span class="tl-ring"></span><span class="tl-splash"><i style="--x:-46px;--y:-38px;--d:0s"></i><i style="--x:-30px;--y:-56px;--d:0.02s"></i><i style="--x:-14px;--y:-66px;--d:0.04s"></i><i style="--x:4px;--y:-70px;--d:0s"></i><i style="--x:20px;--y:-60px;--d:0.03s"></i><i style="--x:36px;--y:-46px;--d:0.01s"></i><i style="--x:52px;--y:-30px;--d:0.05s"></i><i style="--x:-58px;--y:-22px;--d:0.06s"></i><i style="--x:62px;--y:-16px;--d:0.04s"></i><i style="--x:-6px;--y:-44px;--d:0.08s"></i></span></div></div>
         <ol class="tl-list" reversed>
@@ -882,11 +896,13 @@ Full Stack Developer · .NET / Angular · Data &amp; AI
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce || !drop) { items.forEach(function (i) { i.classList.add('on'); }); tl.classList.add('splashed'); return; }
     var svg = drop.querySelector('svg'), y = 0, target = 0, splashed = false;
+    var edgeEl = document.getElementById('drip');
     function measure() {
       var r = line.getBoundingClientRect(), h = line.offsetHeight;
       var p = (window.innerHeight * 0.62 - r.top) / h;
       if (r.bottom < window.innerHeight * 0.9) p = 1;            // bas de la frise visible : la goutte tombe jusqu'au sol          // la goutte suit le milieu bas de l'écran
       target = Math.max(0, Math.min(1, p)) * h;
+      if (edgeEl) edgeEl.classList.toggle('near-tl', r.top < window.innerHeight && r.bottom > 0);
     }
     function frame() {
       var prev = y; y += (target - y) * 0.14;
@@ -944,7 +960,8 @@ Full Stack Developer · .NET / Angular · Data &amp; AI
       if (!fly) return;
       var to = box(fly.toTl ? drop : edgeDrop), f = fly.from;
       var k = Math.min(1, (now - fly.t0) / 620), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-      var x = f.x + (to.x - f.x) * e, y = f.y + (to.y - f.y) * e - Math.sin(Math.PI * e) * 46;
+      var arc = Math.min(46, Math.abs(to.x - f.x) * .6);   // lignes alignées (mobile) : la goutte glisse tout droit
+      var x = f.x + (to.x - f.x) * e, y = f.y + (to.y - f.y) * e - Math.sin(Math.PI * e) * arc;
       var w = f.w + (to.w - f.w) * e, h = f.h + (to.h - f.h) * e;
       flyer.style.width = w.toFixed(1) + 'px'; flyer.style.height = h.toFixed(1) + 'px';
       flyer.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + ((to.x - f.x) * Math.sin(Math.PI * e) * -0.04).toFixed(1) + 'deg)';
