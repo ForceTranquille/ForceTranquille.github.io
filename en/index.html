@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rabi Marhoum</title>
-<meta name="description" content="Rabi Marhoum, Full Stack .NET / Angular developer, data and AI. Freelance based in Sainte-Julienne, Lanaudière (Québec).">
+<title>Rabi Marhoum, programmer analyst in AI and data engineering</title>
+<meta name="description" content="Rabi Marhoum, programmer analyst in AI and data engineering: Python and Kafka pipelines, AI built into applications, .NET and Angular. Sainte-Julienne, Lanaudière (Québec).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
@@ -98,10 +98,12 @@
   }
   @keyframes pulse { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.8); opacity: 0; } }
   .identity { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
-  .identity .who { display: flex; flex-direction: column; gap: .45rem; }
+  .identity .who { display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; }
+  .identity .person { font-size: 1.2rem; font-weight: 700; line-height: 1.2; color: var(--text); letter-spacing: -.01em; }
+  .identity .status-badge { margin-top: .25rem; }
   .identity .who .name { font-family: var(--font-mono); font-size: .8rem; color: var(--muted); }
   @media (prefers-reduced-motion: reduce) { .status-badge .dot::after { animation: none; } }
-  h1 { font-size: clamp(2.3rem, 5vw, 3.4rem); line-height: 1.08; font-weight: 700; letter-spacing: -.02em; margin: 0 0 1rem; text-wrap: balance; }
+  h1 { font-size: clamp(2.2rem, 4.5vw, 3.15rem); line-height: 1.08; font-weight: 700; letter-spacing: -.02em; margin: 0 0 1rem; text-wrap: balance; }
   .lead { color: var(--muted); font-size: 1.1rem; max-width: 34rem; margin: 0 0 1.75rem; }
   .lead strong { color: var(--text); font-weight: 600; }
   .ctas { display: flex; gap: .75rem; flex-wrap: wrap; }
@@ -273,6 +275,7 @@
   .tl-body { min-width: 0; }
   .tl-card h3 { margin: 0; font-size: 1.08rem; font-weight: 600; line-height: 1.35; color: var(--text); letter-spacing: 0; }
   .tl-org { margin: .2rem 0 0; color: var(--muted); font-size: .93rem; }
+  .tl-desc { margin: .6rem 0 0; color: var(--text); font-size: .93rem; max-width: 38rem; }
   .tl-tags { list-style: none; margin: .8rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
   .tl-tags li { font-size: .76rem; line-height: 1.2; padding: .28rem .55rem; border: 1px solid var(--line); border-radius: 6px; color: var(--text); background: rgba(255,255,255,.02); }
   /* Laptop : la date a sa propre colonne, le contenu respire */
@@ -293,9 +296,7 @@
 
 
   /* ---------- Technologies : cartes animées ---------- */
-  .techs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; perspective: 900px; }
-  .tech-card { grid-column: span 2; }
-  .tech-card:nth-child(4), .tech-card:nth-child(5) { grid-column: span 3; }
+  .techs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; perspective: 900px; }
 
   @media (max-width: 520px) {
     /* Couloir réservé à droite pour la goutte : le contenu s'arrête avant la ligne, jamais dessus */
@@ -316,15 +317,10 @@
   @media (max-width: 860px) {
     section { padding-block: 2.75rem; }
   }
-  @media (max-width: 860px) {
-    .techs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .tech-card, .tech-card:nth-child(4) { grid-column: span 1; }
-    .tech-card:nth-child(5) { grid-column: span 2; }
-  }
-  @media (max-width: 520px) {
-    .techs { grid-template-columns: minmax(0, 1fr); }
-    .tech-card, .tech-card:nth-child(4), .tech-card:nth-child(5) { grid-column: auto; }
-  }
+  @media (max-width: 860px) { .techs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .techs { grid-template-columns: minmax(0, 1fr); } }
+  /* La carte IA et données ouvre la section : même gabarit, bordure indigo pour la distinguer */
+  .tech-card.lead-card { border-color: rgba(139,147,255,.4); }
   .tech-card {
     position: relative; padding: 1.2rem 1.2rem 1.3rem; border: 1px solid var(--line); border-radius: 12px;
     background: var(--ink-2); overflow: hidden; transform-style: preserve-3d;
@@ -456,7 +452,6 @@
   .ripple { position: absolute; left: 50%; width: 10px; height: 4px; margin-left: -5px; border: 1.5px solid var(--accent); border-radius: 50%; opacity: 0; animation: ripple 1s ease-out forwards; }
   @keyframes ripple { 0% { transform: scale(.4); opacity: .9; } 100% { transform: scale(4); opacity: 0; } }
   @media (max-width: 520px) { .drip { right: max(8px, calc(env(safe-area-inset-right, 0px) + 8px)); width: 16px; } .drop { width: 13px; height: 19px; margin-left: -6.5px; } }
-  @media (prefers-reduced-motion: reduce) { .drip { display: none; } }
 
   @media (max-width: 860px) {
     .hero .wrap, .feature, .contact { grid-template-columns: minmax(0, 1fr); }
@@ -498,9 +493,49 @@
     .service h3 { flex-wrap: wrap; row-gap: .35rem; }
     .service h3 code { white-space: nowrap; }
   }
+
+  /* ---------- Vitrine data : le pipeline de l'Observatoire ----------
+     Texte et points côte à côte, puis le schéma sur toute la largeur.
+     Le schéma est la seule animation continue ajoutée : un paquet de données
+     traverse chaque liaison, seulement quand le schéma est à l'écran. */
+  .feature.wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 1.25rem 2.5rem; }
+  .feature.wide .points { margin: .35rem 0 0; }
+  .feature.wide .pipe, .feature.wide .feature-foot { grid-column: 1 / -1; }
+  .feature-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; }
+  .feature-foot .chips { margin: 0; }
+
+  .pipe { margin: .5rem 0 0; border: 1px solid var(--line); border-radius: 12px; background: #0a0d18; overflow: hidden; }
+  .pipe .term-bar span { font-size: .72rem; }
+  .pipe-flow { list-style: none; margin: 0; padding: 1.5rem 1.4rem 1.6rem; display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, .95fr) minmax(0, 1.4fr) minmax(0, 1.05fr) minmax(0, .7fr); gap: 2rem; }
+  .stage { position: relative; padding: .9rem .9rem 1rem; border: 1px solid var(--line); border-radius: 9px; background: var(--ink-2); min-width: 0; }
+  .stage h4 { margin: 0 0 .55rem; font-size: .9rem; font-weight: 600; color: var(--text); }
+  .stage ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; font-size: .8rem; color: var(--muted); line-height: 1.4; }
+  .stage .topics li { font-family: var(--font-mono); font-size: .72rem; color: var(--amber); overflow-wrap: anywhere; }
+  .stage.hub { border-color: rgba(139,147,255,.55); box-shadow: 0 0 0 4px var(--accent-soft); }
+  /* liaison vers l'étape suivante, avec son paquet de données */
+  .stage .wire { position: absolute; top: 50%; left: 100%; width: 2rem; height: 2px; margin-top: -1px; background: var(--line); }
+  .stage .wire::before { content: ""; position: absolute; right: -1px; top: -3px; border: 4px solid transparent; border-left: 5px solid var(--line); border-right: 0; }
+  .stage .wire::after { content: ""; position: absolute; top: -3px; left: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 10px rgba(139,147,255,.9); opacity: 0; }
+  .pipe.live .wire::after { animation: packet 2.5s linear infinite; animation-delay: var(--d, 0s); }
+  @keyframes packet { 0% { left: -4px; opacity: 0; } 10% { opacity: 1; } 35% { left: calc(100% - 6px); opacity: 1; } 45%, 100% { left: calc(100% - 6px); opacity: 0; } }
+  .pipe-note { margin: 0; padding: 0 1.4rem 1.2rem; font-size: .8rem; color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .feature.wide { grid-template-columns: minmax(0, 1fr); }
+    .pipe-flow { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; padding: 1.1rem 1rem 1.3rem; }
+    .stage .wire { top: 100%; left: 50%; width: 2px; height: 1.6rem; margin: 0 0 0 -1px; }
+    .stage .wire::before { right: auto; top: auto; bottom: -1px; left: -3px; border: 4px solid transparent; border-top: 5px solid var(--line); border-bottom: 0; }
+    .stage .wire::after { left: -3px; top: 0; }
+    @keyframes packet-v { 0% { top: -4px; opacity: 0; } 10% { opacity: 1; } 35% { top: calc(100% - 6px); opacity: 1; } 45%, 100% { top: calc(100% - 6px); opacity: 0; } }
+    .pipe.live .wire::after { animation-name: packet-v; }
+    .stage ul { grid-auto-flow: row; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pipe.live .wire::after { animation: none; } }
 </style>
-<meta property="og:title" content="Rabi Marhoum, Full Stack .NET / Angular developer">
-<meta property="og:description" content="Robust web applications for businesses: ASP.NET Core APIs, Angular, data and AI.">
+<meta property="og:title" content="Rabi Marhoum, programmer analyst in AI and data engineering">
+<meta property="og:description" content="Python and Kafka data pipelines, AI built into applications, and the .NET and Angular software around them.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://forcetranquille.github.io/en/">
 <meta property="og:image" content="https://forcetranquille.github.io/hotelsolution.jpg">
@@ -546,12 +581,13 @@
         <div class="identity">
           <img class="avatar" src="../rabi.jpg" width="160" height="160" alt="Portrait of Rabi Marhoum">
           <div class="who">
-            <span class="status-badge"><span class="dot" aria-hidden="true"></span>Available for freelance projects</span>
+            <span class="person">Rabi Marhoum</span>
             <span class="name">Sainte-Julienne · Lanaudière, QC</span>
+            <span class="status-badge"><span class="dot" aria-hidden="true"></span>Available: full-time or contract</span>
           </div>
         </div>
-        <h1>Rabi Marhoum, Full&nbsp;Stack .NET&nbsp;/&nbsp;Angular developer</h1>
-        <p class="lead">I build <strong>robust web applications</strong> for businesses: secure ASP.NET Core APIs, Angular interfaces, data pipelines and AI integration.</p>
+        <h1>Programmer analyst in AI and data engineering</h1>
+        <p class="lead">I build the <strong>pipelines that get data where it needs to go</strong>, wire AI into everyday applications, and ship the software around them: ASP.NET Core APIs, Angular front ends, SQL databases.</p>
         <div class="ctas">
           <a class="btn primary" href="#projets">See my projects</a>
           <a class="btn" href="https://www.linkedin.com/in/rabimarhoum/" target="_blank" rel="noopener">
@@ -568,15 +604,12 @@
       <div class="term" role="img" aria-label="Terminal: Rabi Marhoum profile">
         <div class="term-bar"><i></i><i></i><i></i><span>~/portfolio</span></div>
 <pre><span class="p">rabi@forcetranquille</span><span class="m">:~$</span> <span class="c">whoami</span>
-Full Stack Developer · .NET / Angular · Data &amp; AI
+Programmer analyst · AI · data engineering
 
 <span class="p">rabi@forcetranquille</span><span class="m">:~$</span> <span class="c">cat profile.txt</span>
 <span class="a">location  </span> Sainte-Julienne, Lanaudière (QC)
-<span class="a">status    </span> Freelance
-<span class="a">training  </span> AI Solutions program, Bois-de-Boulogne
-
-<span class="p">rabi@forcetranquille</span><span class="m">:~$</span> <span class="c">dotnet test</span>
-<span class="m">Hotel.Tests</span>  <span class="p">Passed: 13</span>  Failed: 0
+<span class="a">stack     </span> Python, Kafka, .NET, Angular, SQL
+<span class="a">training  </span> AEC, AI Solutions Specialist
 
 <span class="p">rabi@forcetranquille</span><span class="m">:~$</span> <span id="typed"></span><span class="cursor"></span></pre>
       </div>
@@ -594,20 +627,20 @@ Full Stack Developer · .NET / Angular · Data &amp; AI
       <h2>What I deliver</h2>
       <div class="services">
         <article class="service">
-          <h3>Web applications <code>.NET · Angular</code></h3>
-          <p>Custom end-to-end applications: authentication, dashboards, data management, deployment.</p>
+          <h3>Data engineering <code>Python · Kafka</code></h3>
+          <p>Collection from APIs, files and web pages, validation, deduplication, then streaming into the right databases.</p>
         </article>
         <article class="service">
-          <h3>APIs and integrations <code>REST · Kafka</code></h3>
-          <p>JWT-secured ASP.NET Core APIs, and connecting your existing systems together.</p>
+          <h3>AI in your applications <code>LLM · Python</code></h3>
+          <p>Text and document analysis by a language model, wired into the application, with an offline mode to test without API costs.</p>
         </article>
         <article class="service">
-          <h3>Data pipelines <code>SQL · Power BI</code></h3>
-          <p>Data collection, validation and storage (SQL Server, PostgreSQL, MongoDB), then visualization.</p>
+          <h3>Data people can read <code>SQL · Power BI</code></h3>
+          <p>Modeling in SQL Server, PostgreSQL or MongoDB, then clear indicators to make decisions with.</p>
         </article>
         <article class="service">
-          <h3>AI integration <code>Python · LLM</code></h3>
-          <p>Task automation and AI assistants built into your applications.</p>
+          <h3>Applications and APIs <code>.NET · Angular</code></h3>
+          <p>The software around the data: JWT-protected ASP.NET Core APIs, Angular front ends, tests and deployment.</p>
         </article>
       </div>
     </div>
@@ -617,6 +650,59 @@ Full Stack Developer · .NET / Angular · Data &amp; AI
     <div class="wrap">
       <p class="cmd"><b>$</b> ls projects/ --featured</p>
       <h2>Projects</h2>
+
+      <article class="feature wide">
+        <div class="feature-text">
+          <p class="tag">Data engineering · AI program</p>
+          <h3>Québec Energy Observatory</h3>
+          <p>End-to-end pipeline that cross-references electricity demand, Hydro-Québec outages and weather to compare Montréal and Lanaudière.</p>
+        </div>
+        <ul class="points">
+          <li>Collection in five formats: REST API, JSON, CSV, XML and web pages</li>
+          <li>Polite scraping: robots.txt read before every request, pauses between calls</li>
+          <li>SHA-256 fingerprint on every event, so a rerun never creates duplicates</li>
+          <li>Raw data in MongoDB, normalized series in PostgreSQL, Power BI dashboard</li>
+          <li>pytest tests with no network access, GitHub Actions CI and a Docker image</li>
+        </ul>
+        <figure class="pipe" id="pipe" aria-labelledby="pipe-cap">
+          <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/observatoire_energie_qc</span></div>
+          <ol class="pipe-flow">
+            <li class="stage">
+              <h4>Sources</h4>
+              <ul><li>Open-Meteo (API REST)</li><li>Hydro-Québec (JSON)</li><li>Météo Canada (HTML)</li><li>CSV and XML files</li></ul>
+              <span class="wire" style="--d:0s" aria-hidden="true"></span>
+            </li>
+            <li class="stage">
+              <h4>Python collectors</h4>
+              <ul><li>robots.txt</li><li>Validation</li><li>SHA-256 fingerprint</li></ul>
+              <span class="wire" style="--d:.6s" aria-hidden="true"></span>
+            </li>
+            <li class="stage hub">
+              <h4>Kafka in KRaft mode</h4>
+              <ul class="topics"><li>energie.demande.raw</li><li>energie.meteo.raw</li><li>energie.pannes_en_cours.raw</li></ul>
+              <span class="wire" style="--d:1.2s" aria-hidden="true"></span>
+            </li>
+            <li class="stage">
+              <h4>Storage</h4>
+              <ul><li>MongoDB, raw data</li><li>PostgreSQL, normalized series</li></ul>
+              <span class="wire" style="--d:1.8s" aria-hidden="true"></span>
+            </li>
+            <li class="stage">
+              <h4>Analysis</h4>
+              <ul><li>pandas</li><li>Power BI</li></ul>
+            </li>
+          </ol>
+          <figcaption class="pipe-note" id="pipe-cap">How one record travels from source to dashboard. The topic names are the real ones from the project.</figcaption>
+        </figure>
+        <div class="feature-foot">
+          <ul class="chips">
+            <li>Python</li><li>pandas</li><li>Kafka KRaft</li><li>MongoDB</li><li>PostgreSQL</li><li>Power BI</li><li>pytest</li><li>Docker</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/ForceTranquille/observatoire_energie_qc" target="_blank" rel="noopener">View the code →</a>
+          </div>
+        </div>
+      </article>
 
       <article class="feature">
         <div class="shot">
@@ -641,39 +727,17 @@ Full Stack Developer · .NET / Angular · Data &amp; AI
         </div>
       </article>
 
-      <article class="feature">
-        <div class="shot">
-          <img src="../hotelsolution.jpg" width="1200" height="750" alt="HotelSolution dashboard: bookings, revenue, occupancy rate and list of stays" loading="lazy">
-        </div>
-        <div>
+      <div class="projects">
+        <article class="project">
           <p class="tag">Full application · API + interface</p>
           <h3>HotelSolution</h3>
-          <p>Hotel management: rooms, guests, bookings, invoices and payments, with a dashboard that computes the real occupancy rate.</p>
-          <ul class="points">
-            <li>4-layer Clean Architecture, with the booking-overlap rule in the domain</li>
-            <li>Every route protected by JWT, no secrets in the code</li>
-            <li>13 unit tests on the booking logic</li>
-          </ul>
+          <p>Hotel management: rooms, guests, bookings, invoices and payments, with a dashboard that computes the real occupancy rate. 4-layer Clean Architecture, JWT-protected routes, 13 unit tests on the booking logic.</p>
           <ul class="chips">
             <li>.NET 10</li><li>EF Core</li><li>SQL Server</li><li>Angular 21</li><li>JWT</li><li>MSTest</li>
           </ul>
           <div class="links">
             <a href="https://github.com/ForceTranquille/HotelSolution-API" target="_blank" rel="noopener">API source code →</a>
             <a href="https://github.com/ForceTranquille/HotelSolution-Web" target="_blank" rel="noopener">Interface source code →</a>
-          </div>
-        </div>
-      </article>
-
-      <div class="projects">
-        <article class="project">
-          <p class="tag">Data engineering</p>
-          <h3>Québec Energy Observatory</h3>
-          <p>End-to-end pipeline over 5 sources (electricity demand, Hydro-Québec outages, weather) comparing Montréal and Lanaudière.</p>
-          <ul class="chips">
-            <li>Python</li><li>Kafka KRaft</li><li>MongoDB</li><li>PostgreSQL</li><li>Power BI</li>
-          </ul>
-          <div class="links">
-            <a href="https://github.com/ForceTranquille/observatoire_energie_qc" target="_blank" rel="noopener">View the code →</a>
           </div>
         </article>
 
@@ -697,9 +761,17 @@ Full Stack Developer · .NET / Angular · Data &amp; AI
       <p class="cmd"><b>$</b> cat stack.json</p>
       <h2>Technologies</h2>
       <div class="techs">
+        <article class="tech-card lead-card">
+          <div class="tech-head"><span class="tech-icon" aria-hidden="true">ai</span><h3>AI and data</h3><span class="tech-count">8</span></div>
+          <ul class="tech-chips"><li style="--i:0">Python</li><li style="--i:1">pandas</li><li style="--i:2">Kafka</li><li style="--i:3">Claude API</li><li style="--i:4">Beautiful Soup</li><li style="--i:5">matplotlib</li><li style="--i:6">pytest</li><li style="--i:7">Power BI</li></ul>
+        </article>
         <article class="tech-card">
-          <div class="tech-head"><span class="tech-icon" aria-hidden="true">{ }</span><h3>Backend</h3><span class="tech-count">9</span></div>
-          <ul class="tech-chips"><li style="--i:0">C#</li><li style="--i:1">.NET 10</li><li style="--i:2">ASP.NET Core</li><li style="--i:3">ASP.NET 4.5</li><li style="--i:4">Entity Framework</li><li style="--i:5">Java</li><li style="--i:6">Java EE</li><li style="--i:7">Hibernate</li><li style="--i:8">Python</li></ul>
+          <div class="tech-head"><span class="tech-icon" aria-hidden="true">db</span><h3>Databases</h3><span class="tech-count">5</span></div>
+          <ul class="tech-chips"><li style="--i:0">SQL Server</li><li style="--i:1">PostgreSQL</li><li style="--i:2">MongoDB</li><li style="--i:3">Oracle</li><li style="--i:4">MySQL</li></ul>
+        </article>
+        <article class="tech-card">
+          <div class="tech-head"><span class="tech-icon" aria-hidden="true">{ }</span><h3>Backend</h3><span class="tech-count">8</span></div>
+          <ul class="tech-chips"><li style="--i:0">C#</li><li style="--i:1">.NET 10</li><li style="--i:2">ASP.NET Core</li><li style="--i:3">ASP.NET 4.5</li><li style="--i:4">Entity Framework</li><li style="--i:5">Java</li><li style="--i:6">Java EE</li><li style="--i:7">Hibernate</li></ul>
         </article>
         <article class="tech-card">
           <div class="tech-head"><span class="tech-icon" aria-hidden="true">&lt;/&gt;</span><h3>Frontend</h3><span class="tech-count">7</span></div>
@@ -710,12 +782,8 @@ Full Stack Developer · .NET / Angular · Data &amp; AI
           <ul class="tech-chips"><li style="--i:0">REST</li><li style="--i:1">SOAP</li><li style="--i:2">WCF</li><li style="--i:3">JWT</li><li style="--i:4">Kafka</li></ul>
         </article>
         <article class="tech-card">
-          <div class="tech-head"><span class="tech-icon" aria-hidden="true">db</span><h3>Data</h3><span class="tech-count">6</span></div>
-          <ul class="tech-chips"><li style="--i:0">SQL Server</li><li style="--i:1">MySQL</li><li style="--i:2">Oracle</li><li style="--i:3">PostgreSQL</li><li style="--i:4">MongoDB</li><li style="--i:5">Power BI</li></ul>
-        </article>
-        <article class="tech-card">
-          <div class="tech-head"><span class="tech-icon" aria-hidden="true">$_</span><h3>Methods and tools</h3><span class="tech-count">9</span></div>
-          <ul class="tech-chips"><li style="--i:0">Scrum</li><li style="--i:1">Kanban</li><li style="--i:2">UML</li><li style="--i:3">IBM Rational</li><li style="--i:4">Azure DevOps</li><li style="--i:5">CI/CD</li><li style="--i:6">Octopus Deploy</li><li style="--i:7">Git</li><li style="--i:8">Cisco CCNA</li></ul>
+          <div class="tech-head"><span class="tech-icon" aria-hidden="true">$_</span><h3>Methods and tools</h3><span class="tech-count">11</span></div>
+          <ul class="tech-chips"><li style="--i:0">Scrum</li><li style="--i:1">Kanban</li><li style="--i:2">UML</li><li style="--i:3">IBM Rational</li><li style="--i:4">Docker</li><li style="--i:5">GitHub Actions</li><li style="--i:6">Azure DevOps</li><li style="--i:7">CI/CD</li><li style="--i:8">Octopus Deploy</li><li style="--i:9">Git</li><li style="--i:10">Cisco CCNA</li></ul>
         </article>
       </div>
     </div>
@@ -733,8 +801,9 @@ Full Stack Developer · .NET / Angular · Data &amp; AI
             <article class="tl-card">
               <div class="tl-meta"><time>2026</time><span class="tl-kind">Education</span><span class="tl-now">In progress</span></div>
               <div class="tl-body">
-                <h3>AEC in Artificial Intelligence Solutions</h3>
+                <h3>AEC, Artificial Intelligence Solutions Specialist</h3>
                 <p class="tl-org">Collège de Bois-de-Boulogne</p>
+                <ul class="tl-tags"><li>Data collection</li><li>Mathematics for AI</li><li>Python</li><li>Kafka</li><li>MongoDB</li><li>PostgreSQL</li></ul>
               </div>
             </article>
           </li>
@@ -777,7 +846,8 @@ Full Stack Developer · .NET / Angular · Data &amp; AI
               <div class="tl-body">
                 <h3>Information and biometric identity systems</h3>
                 <p class="tl-org">Public sector · Morocco</p>
-                <ul class="tl-tags"><li>Identification</li><li>Information systems</li><li>Telecommunications</li></ul>
+                <p class="tl-desc">Large-scale digitization of biometric records, archiving under strict rules, and a tracking application for record exchanges between departments.</p>
+                <ul class="tl-tags"><li>Digitization</li><li>Archiving and records management</li><li>Traceability</li><li>Identification</li><li>Information systems</li><li>Telecommunications</li></ul>
               </div>
             </article>
           </li>
@@ -792,9 +862,9 @@ Full Stack Developer · .NET / Angular · Data &amp; AI
         <div class="c-pitch">
           <p class="cmd"><b>$</b> ./contact.sh</p>
           <h2>A project or an open role?</h2>
-          <p class="c-lead">I build robust, secure, production-ready .NET and Angular web applications. Let's talk about what you need.</p>
+          <p class="c-lead">A data pipeline to set up, AI to build into an application, or .NET and Angular software to ship: let's talk about what you need.</p>
           <ul class="c-facts">
-            <li><span class="c-dot" aria-hidden="true"></span>Available for freelance projects</li>
+            <li><span class="c-dot" aria-hidden="true"></span>Available for full-time or contract work</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Sainte-Julienne, Lanaudière · remote</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Français · English</li>
           </ul>
@@ -847,7 +917,7 @@ Full Stack Developer · .NET / Angular · Data &amp; AI
 
     // 1. Le terminal tape des commandes en boucle (la page reste complète sans ce script)
     var typed = document.getElementById('typed');
-    var cmds = ['git push origin master', 'ng build --configuration production', 'dotnet ef database update', 'docker compose up -d', './contact.sh'];
+    var cmds = ['python mod_main.py', 'pytest -q', 'docker compose up -d', 'dotnet test', 'ng build --configuration production', './contact.sh'];
     if (typed && !reduce) {
       var i = 0, j = 0, erasing = false;
       (function tick() {
@@ -891,10 +961,20 @@ Full Stack Developer · .NET / Angular · Data &amp; AI
     onScroll();
   })();
 
+  // Schéma du pipeline : les paquets de données circulent seulement quand le schéma est à l'écran.
+  (function () {
+    var pipe = document.getElementById('pipe');
+    if (!pipe) return;
+    if (!('IntersectionObserver' in window)) { pipe.classList.add('live'); return; }
+    new IntersectionObserver(function (e) { pipe.classList.toggle('live', e[0].isIntersecting); }, { threshold: 0.2 }).observe(pipe);
+  })();
+
   // Goutte d'eau : elle suit le défilement avec un peu d'inertie, s'étire quand on descend vite
   // et fait des ronds dans l'eau quand on s'arrête.
+  // Si le téléphone demande moins d'animations (réglage d'accessibilité ou économie d'énergie),
+  // la goutte reste visible et suit le défilement directement, sans étirement ni ronds.
   (function () {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var drip = document.getElementById('drip'), drop = document.getElementById('drop'), trail = document.getElementById('drip-trail');
     if (!drip || !drop) return;
     var svg = drop.querySelector('svg');
@@ -921,6 +1001,17 @@ Full Stack Developer · .NET / Angular · Data &amp; AI
       if (speed > 1.5) moving = true;
       else if (moving && speed < .15 && t - lastRipple > 600) { moving = false; lastRipple = t; ripple(y); setTimeout(function () { ripple(y); }, 180); }
       requestAnimationFrame(frame);
+    }
+    function place() {
+      measure();
+      drop.style.transform = 'translateY(' + target.toFixed(1) + 'px)';
+      if (trail) trail.style.height = Math.max(0, target + 6).toFixed(1) + 'px';
+    }
+    if (calm) {
+      window.addEventListener('scroll', place, { passive: true });
+      window.addEventListener('resize', place);
+      place();
+      return;
     }
     window.addEventListener('scroll', measure, { passive: true });
     window.addEventListener('resize', measure);
