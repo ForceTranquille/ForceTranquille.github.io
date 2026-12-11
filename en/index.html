@@ -162,6 +162,7 @@
   .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .project { padding: 1.5rem; border: 1px solid var(--line); border-radius: 10px; background: var(--ink-2); display: flex; flex-direction: column; }
   .project h3 { font-size: 1.15rem; }
+  .project.large { grid-column: 1 / -1; }
   .project .links { margin-top: auto; }
 
   /* Stack */
@@ -728,6 +729,19 @@ Programmer analyst · AI · data engineering
       </article>
 
       <div class="projects">
+        <article class="project large">
+          <p class="tag">Data pipeline · Orchestration</p>
+          <h3>Fraud and Identity Theft Observatory</h3>
+          <p>Seven real sources (CSV and JSON files, two APIs, scraping, PostgreSQL, MongoDB) combined into one tabular dataset for a predictive model. Kafka streaming, an Airflow DAG from collection to model, an ETL in AWS and a dashboard published by GitHub Actions.</p>
+          <ul class="chips">
+            <li>Python</li><li>Airflow</li><li>Kafka</li><li>PostgreSQL</li><li>MongoDB</li><li>AWS Glue</li><li>Athena</li><li>scikit-learn</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/ForceTranquille/observatoire-fraude-identite" target="_blank" rel="noopener">View the code →</a>
+            <a href="https://forcetranquille.github.io/observatoire-fraude-identite/" target="_blank" rel="noopener">Dashboard →</a>
+          </div>
+        </article>
+
         <article class="project">
           <p class="tag">Full application · API + interface</p>
           <h3>HotelSolution</h3>

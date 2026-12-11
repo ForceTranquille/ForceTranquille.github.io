@@ -162,6 +162,7 @@
   .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .project { padding: 1.5rem; border: 1px solid var(--line); border-radius: 10px; background: var(--ink-2); display: flex; flex-direction: column; }
   .project h3 { font-size: 1.15rem; }
+  .project.large { grid-column: 1 / -1; }
   .project .links { margin-top: auto; }
 
   /* Stack */
@@ -728,6 +729,19 @@ Analyste-programmeur · IA · ingénierie de données
       </article>
 
       <div class="projects">
+        <article class="project large">
+          <p class="tag">Pipeline de données · Orchestration</p>
+          <h3>Observatoire de la fraude et du vol d'identité</h3>
+          <p>Sept sources réelles (fichiers CSV et JSON, deux API, scraping, PostgreSQL, MongoDB) réunies en un jeu tabulaire pour un modèle prédictif. Flux Kafka, DAG Airflow de la collecte jusqu'au modèle, ETL dans AWS et tableau de bord publié par GitHub Actions.</p>
+          <ul class="chips">
+            <li>Python</li><li>Airflow</li><li>Kafka</li><li>PostgreSQL</li><li>MongoDB</li><li>AWS Glue</li><li>Athena</li><li>scikit-learn</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/ForceTranquille/observatoire-fraude-identite" target="_blank" rel="noopener">Voir le code →</a>
+            <a href="https://forcetranquille.github.io/observatoire-fraude-identite/" target="_blank" rel="noopener">Tableau de bord →</a>
+          </div>
+        </article>
+
         <article class="project">
           <p class="tag">Application complète · API + interface</p>
           <h3>HotelSolution</h3>
