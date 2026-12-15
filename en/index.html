@@ -655,52 +655,53 @@ Programmer analyst · AI · data engineering
       <article class="feature wide">
         <div class="feature-text">
           <p class="tag">Data engineering · AI program</p>
-          <h3>Québec Energy Observatory</h3>
-          <p>End-to-end pipeline that cross-references electricity demand, Hydro-Québec outages and weather to compare Montréal and Lanaudière.</p>
+          <h3>Hydro-Québec Observatory</h3>
+          <p>End-to-end pipeline that brings together Hydro-Québec's electricity demand, Montréal's temperature and the province's 63 hydroelectric plants to understand when and why Québec uses the most power.</p>
         </div>
         <ul class="points">
-          <li>Collection in five formats: REST API, JSON, CSV, XML and web pages</li>
-          <li>Polite scraping: robots.txt read before every request, pauses between calls</li>
-          <li>SHA-256 fingerprint on every event, so a rerun never creates duplicates</li>
-          <li>Raw data in MongoDB, normalized series in PostgreSQL, Power BI dashboard</li>
-          <li>pytest tests with no network access, GitHub Actions CI and a Docker image</li>
+          <li>Two REST APIs and polite scraping: robots.txt read before every request, random pauses</li>
+          <li>Timestamped raw JSON zone, with a fallback to the last file when a source goes down</li>
+          <li>Quality checks that flag gaps and sudden drops without deleting anything</li>
+          <li>PostgreSQL, MongoDB and Kafka in Docker; ETL in AWS S3, Glue and Athena</li>
+          <li>Airflow DAG every 6 hours, 206 tests, 88% coverage and GitHub Actions CI</li>
         </ul>
         <figure class="pipe" id="pipe" aria-labelledby="pipe-cap">
-          <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/observatoire_energie_qc</span></div>
+          <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/observatoire-hydro-quebec</span></div>
           <ol class="pipe-flow">
             <li class="stage">
               <h4>Sources</h4>
-              <ul><li>Open-Meteo (API REST)</li><li>Hydro-Québec (JSON)</li><li>Météo Canada (HTML)</li><li>CSV and XML files</li></ul>
+              <ul><li>Hydro-Québec (REST API)</li><li>Open-Meteo (REST API)</li><li>Wikipedia (HTML)</li></ul>
               <span class="wire" style="--d:0s" aria-hidden="true"></span>
             </li>
             <li class="stage">
               <h4>Python collectors</h4>
-              <ul><li>robots.txt</li><li>Validation</li><li>SHA-256 fingerprint</li></ul>
+              <ul><li>robots.txt</li><li>Raw JSON zone</li><li>Quality checks</li></ul>
               <span class="wire" style="--d:.6s" aria-hidden="true"></span>
             </li>
             <li class="stage hub">
-              <h4>Kafka in KRaft mode</h4>
-              <ul class="topics"><li>energie.demande.raw</li><li>energie.meteo.raw</li><li>energie.pannes_en_cours.raw</li></ul>
+              <h4>Kafka</h4>
+              <ul class="topics"><li>hydro-quebec.demande</li></ul>
               <span class="wire" style="--d:1.2s" aria-hidden="true"></span>
             </li>
             <li class="stage">
               <h4>Storage</h4>
-              <ul><li>MongoDB, raw data</li><li>PostgreSQL, normalized series</li></ul>
+              <ul><li>PostgreSQL, hourly table</li><li>MongoDB, documents</li><li>AWS S3</li></ul>
               <span class="wire" style="--d:1.8s" aria-hidden="true"></span>
             </li>
             <li class="stage">
               <h4>Analysis</h4>
-              <ul><li>pandas</li><li>Power BI</li></ul>
+              <ul><li>pandas</li><li>Athena</li><li>Animated charts</li></ul>
             </li>
           </ol>
-          <figcaption class="pipe-note" id="pipe-cap">How one record travels from source to dashboard. The topic names are the real ones from the project.</figcaption>
+          <figcaption class="pipe-note" id="pipe-cap">How one reading travels from source to analysis, orchestrated by Airflow. The topic name is the real one from the project.</figcaption>
         </figure>
         <div class="feature-foot">
           <ul class="chips">
-            <li>Python</li><li>pandas</li><li>Kafka KRaft</li><li>MongoDB</li><li>PostgreSQL</li><li>Power BI</li><li>pytest</li><li>Docker</li>
+            <li>Python</li><li>pandas</li><li>Kafka</li><li>PostgreSQL</li><li>MongoDB</li><li>Airflow</li><li>AWS Glue</li><li>Athena</li><li>Docker</li><li>pytest</li>
           </ul>
           <div class="links">
-            <a href="https://github.com/ForceTranquille/observatoire_energie_qc" target="_blank" rel="noopener">View the code →</a>
+            <a href="https://github.com/ForceTranquille/observatoire-hydro-quebec" target="_blank" rel="noopener">View the code →</a>
+            <a href="https://forcetranquille.github.io/observatoire-hydro-quebec/" target="_blank" rel="noopener">Documentation →</a>
           </div>
         </div>
       </article>

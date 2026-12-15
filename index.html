@@ -655,52 +655,53 @@ Analyste-programmeur · IA · ingénierie de données
       <article class="feature wide">
         <div class="feature-text">
           <p class="tag">Ingénierie de données · AEC en IA</p>
-          <h3>Observatoire énergie Québec</h3>
-          <p>Pipeline de bout en bout qui croise la demande d'électricité, les pannes d'Hydro-Québec et la météo pour comparer Montréal et Lanaudière.</p>
+          <h3>Observatoire Hydro-Québec</h3>
+          <p>Pipeline de bout en bout qui réunit la demande d'électricité d'Hydro-Québec, la température de Montréal et les 63 centrales hydroélectriques pour comprendre quand et pourquoi le Québec consomme le plus.</p>
         </div>
         <ul class="points">
-          <li>Collecte en cinq formats : API REST, JSON, CSV, XML et pages web</li>
-          <li>Scraping respectueux : robots.txt lu avant chaque requête, pause entre les appels</li>
-          <li>Empreinte SHA-256 sur chaque événement : une relance ne crée aucun doublon</li>
-          <li>Données brutes dans MongoDB, série normalisée dans PostgreSQL, tableau de bord Power BI</li>
-          <li>Tests pytest sans accès réseau, intégration continue GitHub Actions et image Docker</li>
+          <li>Deux API REST et un scraping respectueux : robots.txt lu avant chaque requête, pause aléatoire</li>
+          <li>Zone brute en JSON daté et repli sur le dernier fichier quand une source tombe</li>
+          <li>Contrôle de qualité qui signale les trous et les chutes brusques sans rien supprimer</li>
+          <li>PostgreSQL, MongoDB et Kafka dans Docker ; ETL dans AWS S3, Glue et Athena</li>
+          <li>DAG Airflow toutes les 6 heures, 206 tests, 88 % de couverture et CI GitHub Actions</li>
         </ul>
         <figure class="pipe" id="pipe" aria-labelledby="pipe-cap">
-          <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/observatoire_energie_qc</span></div>
+          <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/observatoire-hydro-quebec</span></div>
           <ol class="pipe-flow">
             <li class="stage">
               <h4>Sources</h4>
-              <ul><li>Open-Meteo (API REST)</li><li>Hydro-Québec (JSON)</li><li>Météo Canada (HTML)</li><li>Fichiers CSV et XML</li></ul>
+              <ul><li>Hydro-Québec (API REST)</li><li>Open-Meteo (API REST)</li><li>Wikipédia (HTML)</li></ul>
               <span class="wire" style="--d:0s" aria-hidden="true"></span>
             </li>
             <li class="stage">
               <h4>Collecte Python</h4>
-              <ul><li>robots.txt</li><li>Validation</li><li>Empreinte SHA-256</li></ul>
+              <ul><li>robots.txt</li><li>Zone brute JSON</li><li>Contrôle de qualité</li></ul>
               <span class="wire" style="--d:.6s" aria-hidden="true"></span>
             </li>
             <li class="stage hub">
-              <h4>Kafka en mode KRaft</h4>
-              <ul class="topics"><li>energie.demande.raw</li><li>energie.meteo.raw</li><li>energie.pannes_en_cours.raw</li></ul>
+              <h4>Kafka</h4>
+              <ul class="topics"><li>hydro-quebec.demande</li></ul>
               <span class="wire" style="--d:1.2s" aria-hidden="true"></span>
             </li>
             <li class="stage">
               <h4>Stockage</h4>
-              <ul><li>MongoDB, données brutes</li><li>PostgreSQL, série normalisée</li></ul>
+              <ul><li>PostgreSQL, tableau horaire</li><li>MongoDB, documents</li><li>AWS S3</li></ul>
               <span class="wire" style="--d:1.8s" aria-hidden="true"></span>
             </li>
             <li class="stage">
               <h4>Analyse</h4>
-              <ul><li>pandas</li><li>Power BI</li></ul>
+              <ul><li>pandas</li><li>Athena</li><li>Graphiques animés</li></ul>
             </li>
           </ol>
-          <figcaption class="pipe-note" id="pipe-cap">Le trajet d'une donnée, de la source au tableau de bord. Les noms de topics sont ceux du projet.</figcaption>
+          <figcaption class="pipe-note" id="pipe-cap">Le trajet d'une mesure, de la source à l'analyse, orchestré par Airflow. Le nom du topic est celui du projet.</figcaption>
         </figure>
         <div class="feature-foot">
           <ul class="chips">
-            <li>Python</li><li>pandas</li><li>Kafka KRaft</li><li>MongoDB</li><li>PostgreSQL</li><li>Power BI</li><li>pytest</li><li>Docker</li>
+            <li>Python</li><li>pandas</li><li>Kafka</li><li>PostgreSQL</li><li>MongoDB</li><li>Airflow</li><li>AWS Glue</li><li>Athena</li><li>Docker</li><li>pytest</li>
           </ul>
           <div class="links">
-            <a href="https://github.com/ForceTranquille/observatoire_energie_qc" target="_blank" rel="noopener">Voir le code →</a>
+            <a href="https://github.com/ForceTranquille/observatoire-hydro-quebec" target="_blank" rel="noopener">Voir le code →</a>
+            <a href="https://forcetranquille.github.io/observatoire-hydro-quebec/" target="_blank" rel="noopener">Documentation →</a>
           </div>
         </div>
       </article>
