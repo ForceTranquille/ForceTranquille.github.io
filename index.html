@@ -1077,18 +1077,35 @@ Analyste-programmeur · IA · ingénierie de données
     if (!tl) return;
     var items = Array.prototype.slice.call(tl.querySelectorAll('.tl-item'));
     var line = tl.querySelector('.tl-line'), fill = tl.querySelector('.tl-fill');
+    var stops = [];
+    // La ligne va du centre du premier point au centre du dernier, jamais plus loin
+    function place() {
+      var c = items.map(function (it) {
+        var n = it.querySelector('.tl-node');
+        return it.offsetTop + n.offsetTop + n.offsetHeight / 2;
+      });
+      stops = c.map(function (v) { return v - c[0]; });
+      line.style.top = c[0] + 'px';
+      line.style.bottom = 'auto';
+      line.style.height = stops[stops.length - 1] + 'px';
+    }
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (line && items.length) place();
     if (reduce || !line || !fill) {
+      if (line) window.addEventListener('resize', place);
       items.forEach(function (i) { i.classList.add('on'); });
       if (fill) fill.style.height = '100%';
       return;
     }
-    var y = 0, target = 0, raf = 0;
+    var y = 0, target = 0, raf = 0, started = false;
     function measure() {
+      place();
       var r = line.getBoundingClientRect(), h = line.offsetHeight;
-      var p = (window.innerHeight * 0.6 - r.top) / h;
-      if (r.bottom < window.innerHeight * 0.85) p = 1;   // bas de la frise à l'écran : ligne complète
-      target = Math.max(0, Math.min(1, p)) * h;
+      var d = window.innerHeight * 0.6 - r.top;
+      // Tout en bas de la page, la ligne se complète même si l'écran est très haut
+      if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 2) d = h;
+      started = d >= 0;
+      target = Math.max(0, Math.min(h, d));
       if (!raf) raf = requestAnimationFrame(frame);
     }
     function frame() {
@@ -1097,11 +1114,7 @@ Analyste-programmeur · IA · ingénierie de données
       if (Math.abs(target - y) < 0.5) y = target;
       fill.style.height = y.toFixed(1) + 'px';
       fill.classList.toggle('tl-fill--active', y > 1 && y < line.offsetHeight - 1);
-      var top = line.getBoundingClientRect().top;
-      items.forEach(function (it) {
-        var n = it.querySelector('.tl-node').getBoundingClientRect();
-        it.classList.toggle('on', y >= n.top + n.height / 2 - top - 2);
-      });
+      items.forEach(function (it, i) { it.classList.toggle('on', started && y >= stops[i] - 2); });
       if (y !== target) raf = requestAnimationFrame(frame);
     }
     window.addEventListener('scroll', measure, { passive: true });
